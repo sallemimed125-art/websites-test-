@@ -1,0 +1,1462 @@
+﻿
+<!DOCTYPE html>
+<html lang="de">
+
+    <head>
+        <meta charset="utf-8">
+        <script>
+        /* Always start a fresh page load at the top.
+           Browsers restore the previous scroll offset on reload, which leaves
+           a visitor halfway down the page after a refresh. Setting
+           scrollRestoration to manual has to happen here, in the head and
+           before the body renders - doing it at the end of the document shows
+           the old position for a frame first.
+
+           Two deliberate exceptions:
+             - back/forward navigation keeps the browser's own restoration,
+               because landing at the top of a page you just came back from is
+               worse than the problem being solved here.
+             - a URL with a hash is left alone, so in-page links from the
+               navbar (#Solutions, #faq, #contact) still land on their target.
+
+           style.css sets html { scroll-behavior: smooth }, so the inline
+           override is what keeps this from animating on load. */
+        (function () {
+            "use strict";
+
+            var nav = null;
+            if (window.performance && performance.getEntriesByType) {
+                nav = performance.getEntriesByType('navigation')[0];
+            }
+            var type = nav && nav.type ? nav.type : 'navigate';
+
+            if (type === 'back_forward' || window.location.hash) { return; }
+
+            if ('scrollRestoration' in window.history) {
+                window.history.scrollRestoration = 'manual';
+            }
+
+            var root = document.documentElement;
+            root.style.scrollBehavior = 'auto';
+            window.scrollTo(0, 0);
+            root.style.removeProperty('scroll-behavior');
+        })();
+        </script>
+        <title>KLAMAN | IT-Systemhaus &amp; Managed Services in Frankfurt am Main</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+        <meta name="description" content="KLAMAN aus Frankfurt: IT-Hardware, Cloud, Netzwerke, Cybersecurity, IT-Strategie, AV und Managed Services. Beratung, Implementierung und Support aus einer Hand.">
+        <meta name="keywords" content="IT Systemhaus Frankfurt, Managed Services, IT Beratung, Cloud, Cybersecurity, Netzwerk, AV Technik, KLAMAN">
+        <meta name="author" content="KLAMAN">
+        <meta name="robots" content="index, follow, max-image-preview:large">
+        <link rel="canonical" href="https://klaman.de/index.html">
+
+        <!-- Open Graph / social sharing -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="KLAMAN">
+        <meta property="og:locale" content="de_DE">
+        <meta property="og:locale:alternate" content="en_US">
+        <meta property="og:title" content="KLAMAN | IT-Systemhaus &amp; Managed Services in Frankfurt am Main">
+        <meta property="og:description" content="KLAMAN aus Frankfurt: IT-Hardware, Cloud, Netzwerke, Cybersecurity, IT-Strategie, AV und Managed Services. Beratung, Implementierung und Support aus einer Hand.">
+        <meta property="og:url" content="https://klaman.de/index.html">
+        <meta property="og:image" content="https://klaman.de/img/hero.jpg">
+        <meta property="og:image:width" content="1920">
+        <meta property="og:image:height" content="1280">
+        <meta name="twitter:image" content="https://klaman.de/img/hero.jpg">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="theme-color" content="#00b4d8">
+
+        <!-- Favicons -->
+        <link rel="icon" href="img/favicon.webp" type="image/webp">
+        <link rel="apple-touch-icon" href="img/logo-dark.png">
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"> 
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+
+        <script>
+        // Single source of truth for the language. The class lives on <html> and
+        // is applied before the body renders, so there is no flash of the wrong
+        // language. German is the default for a Frankfurt-based company.
+        (function () {
+            // Key is versioned: the previous key may still hold an 'en' from an
+            // earlier visit, and German should win on a direct visit. Bumping it
+            // invalidates that stored choice once; switching to English still
+            // persists from here on.
+            var KEY = 'site_lang_v2';
+            var stored;
+            try { stored = localStorage.getItem(KEY); } catch (e) { stored = null; }
+
+            var lang = (stored === 'en') ? 'en' : 'de';
+            document.documentElement.classList.add('lang-' + lang);
+            document.documentElement.lang = lang;
+
+            window.currentLang = lang;
+            window.setLanguage = function (next) {
+                next = (next === 'en') ? 'en' : 'de';
+                document.documentElement.classList.remove('lang-de', 'lang-en');
+                document.documentElement.classList.add('lang-' + next);
+                document.documentElement.lang = next;
+                window.currentLang = next;
+                try { localStorage.setItem(KEY, next); } catch (e) {}
+                document.dispatchEvent(new CustomEvent('languagechange', { detail: { lang: next } }));
+            };
+
+            // Wire the buttons here rather than in main.js: main.js starts with
+            // })(jQuery) and dies outright if the jQuery CDN is slow or blocked,
+            // which used to leave the switcher dead with no error visible.
+            document.addEventListener('DOMContentLoaded', function () {
+                var buttons = document.querySelectorAll('[data-set-lang]');
+                for (var i = 0; i < buttons.length; i++) {
+                    buttons[i].addEventListener('click', function (event) {
+                        event.preventDefault();
+                        window.setLanguage(this.getAttribute('data-set-lang'));
+                    });
+                }
+            });
+        })();
+        </script>
+    </head>
+
+    <body>
+
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+
+        <!-- Topbar Start -->
+        <div class="container-fluid topbar px-0 d-none d-lg-block">
+            <div class="container px-0">
+                <div class="row gx-0 align-items-center" style="height: 45px;">
+                    <div class="col-lg-8 text-center text-lg-start mb-lg-0">
+                        <div class="d-flex flex-wrap">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Ferdinand-Porsche-Stra%C3%9Fe+13+60386+Frankfurt+am+Main" target="_blank" rel="noopener noreferrer" class="text-muted me-4"><i class="fas fa-map-marker-alt text-primary me-2"></i>Ferdinand-Porsche-StraÃŸe 13 60386 Frankfurt am Main</a>
+                            <a href="tel:+496934866680" class="text-muted me-4"><i class="fas fa-phone-alt text-primary me-2"></i>+49 69 348666 80</a>
+                            <a href="mailto:Sales-Delivery@klaman.de" class="text-muted me-0"><i class="fas fa-envelope text-primary me-2"></i>Sales-Delivery@klaman.de</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 text-center text-lg-end">
+                      <div class="d-flex align-items-center justify-content-end">
+                          <a href="https://www.linkedin.com/company/klamangmbh/posts/?feedView=all" target="_blank" class="btn btn-primary btn-square rounded-circle nav-fill me-3"><i class="fab fa-linkedin-in text-white"></i></a>
+                          <a href="https://www.xing.com/pages/klaman-ug" target="_blank" class="btn btn-primary btn-square rounded-circle nav-fill me-0"><i class="fab fa-xing text-white"></i></a>
+                      </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Topbar End -->
+
+
+        <!-- Navbar & Hero Start -->
+        <div class="container-fluid sticky-top px-0">
+            <div class="position-absolute bg-dark" style="left: 0; top: 0; width: 100%; height: 100%;">
+            </div>
+            <div class="container px-0">
+                <nav class="navbar navbar-expand-lg navbar-dark bg-white py-3 px-4">
+                    <a href="index.html" class="navbar-brand p-0">
+                      <img src="img/logo-dark.png" alt="KLAMAN" style="max-height: 50px;" width="160" height="50">
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                        <span class="fa fa-bars"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarCollapse">
+    <div class="navbar-nav ms-auto py-0">
+        <a href="#home" class="nav-item nav-link">
+            <span class="lang-en">Home</span>
+            <span class="lang-de">Startseite</span>
+        </a>
+        <a href="#about" class="nav-item nav-link">
+            <span class="lang-en">About</span>
+            <span class="lang-de">Ãœber uns</span>
+        </a>
+        <a href="#Solutions" class="nav-item nav-link">
+            <span class="lang-en">Solutions</span>
+            <span class="lang-de">LÃ¶sungen</span>
+        </a>
+        <a href="#Services" class="nav-item nav-link">
+            <span class="lang-en">Services</span>
+            <span class="lang-de">Leistungen</span>
+        </a>
+
+        <a href="#contact" class="nav-item nav-link">
+            <span class="lang-en">Contact</span>
+            <span class="lang-de">Kontakt</span>
+        </a>
+    </div>
+</div>
+                         <!-- Language Switcher -->
+<div class="d-flex align-items-center ms-lg-3 me-lg-2 lang-switcher" role="group" aria-label="Sprache wÃ¤hlen / Language">
+    <button type="button" class="lang-btn" data-set-lang="de" aria-label="Auf Deutsch wechseln">
+        <span class="lang-de">DE</span>
+        <span class="lang-en">DE</span>
+    </button>
+    <span class="lang-divider" aria-hidden="true"></span>
+    <button type="button" class="lang-btn" data-set-lang="en" aria-label="Switch to English">
+        <span class="lang-en">EN</span>
+        <span class="lang-de">EN</span>
+    </button>
+</div>
+                        <div class="d-flex align-items-center flex-nowrap pt-xl-0">
+    <a href="https://outlook.office.com/book/KlamanGmbH@klaman.de/" target="_blank" rel="noopener noreferrer" class="btn btn-primary rounded-pill py-2 px-4 ms-lg-4">
+        <span class="lang-en">Book an Appointment</span>
+        <span class="lang-de">Termin buchen</span>
+    </a>
+</div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        
+
+        <!-- Carousel Start -->
+<div id="home" class="header-carousel owl-carousel">
+
+    <div class="header-carousel-item">
+        <div class="header-carousel-item-img-1">
+            <img src="img/hero.jpg" class="img-fluid w-100" alt="KLAMAN" fetchpriority="high" decoding="async" width="1920" height="1280">
+        </div>
+        <div class="carousel-caption">
+            <div class="carousel-caption-inner text-start p-3">
+                <h1 class="display-1 text-capitalize text-white mb-4">
+                    <span class="lang-en">Driving Growth Through Strategic Technology</span>
+                    <span class="lang-de">Wachstum durch strategische Technologie fÃ¶rdern</span>
+                </h1>
+                <p class="mb-5 fs-5">
+                    <span class="lang-en">We view technology as a vital and strategic force propelling your enterprise forward in the dynamic world of KLAMAN.</span>
+                    <span class="lang-de">Wir betrachten Technologie als eine zentrale und strategische Kraft, die Ihr Unternehmen in der dynamischen Welt von KLAMAN voranbringt.</span>
+                </p>
+                <a class="btn btn-primary rounded-pill py-3 mb-4 me-4" style="min-width: 260px;" href="https://outlook.office.com/book/KlamanGmbH@klaman.de/" target="_blank" rel="noopener noreferrer">
+                    <span class="lang-en">Book an Appointment</span>
+                    <span class="lang-de">Termin buchen</span>
+                </a>
+                <a class="btn btn-dark rounded-pill py-3 mb-4" style="min-width: 260px;" href="#contact">
+                    <span class="lang-en">Contact Us</span>
+                    <span class="lang-de">Kontaktieren Sie uns</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- Carousel End -->
+
+
+        <!-- About Start -->
+<div id="about" class="container-fluid about bg-light py-5">
+    <div class="container py-5">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 col-xl-5 wow fadeInLeft" data-wow-delay="0.1s">
+                <div class="about-img">
+                    <img src="img/workers.jpg" class="img-fluid w-100 rounded" alt="Mitarbeiter von KLAMAN" loading="lazy" decoding="async" width="1200" height="1800">
+                </div>
+            </div>
+            <div class="col-lg-6 col-xl-7 wow fadeInRight" data-wow-delay="0.3s">
+    <h4 class="text-primary">
+        <span class="lang-en">Technology. Experience. Partnership.</span>
+        <span class="lang-de">Technologie. Erfahrung. Partnerschaft.</span>
+    </h4>
+    <h2 class="display-5 mb-4">
+        <span class="lang-en">A technology partner for the way your business works.</span>
+        <span class="lang-de">Ein Technologiepartner, der zu Ihrer Arbeitsweise passt.</span>
+    </h2>
+    <p class="text ps-4 mb-4">
+        <span class="lang-en">KLAMAN helps businesses select, implement and support IT and AV technology, from everyday workplace infrastructure to professional meeting and collaboration environments.</span>
+        <span class="lang-de">KLAMAN unterstÃ¼tzt Unternehmen bei der Auswahl, Implementierung und Betreuung von IT- und AV-Technologie â€“ von der alltÃ¤glichen Arbeitsplatzinfrastruktur bis hin zu professionellen Konferenz- und Kollaborationsumgebungen.</span>
+    </p>
+    <div class="row g-4 justify-content-between mb-5">
+        <div class="col-lg-6 col-xl-5">
+            <p class="text-dark">
+                <i class="fas fa-check-circle text-primary me-1"></i> 
+                <span class="lang-en">Consulting</span>
+                <span class="lang-de">Beratung</span>
+            </p>
+            <p class="text-dark mb-0">
+                <i class="fas fa-check-circle text-primary me-1"></i> 
+                <span class="lang-en">Implementation</span>
+                    <span class="lang-de">Umsetzung</span>
+            </p>
+        </div>
+        <div class="col-lg-6 col-xl-7">
+            <p class="text-dark">
+                <i class="fas fa-check-circle text-primary me-1"></i> 
+                <span class="lang-en">Managed Services</span>
+                <span class="lang-de">Managed Services</span>
+            </p>
+            <p class="text-dark mb-0">
+                <i class="fas fa-check-circle text-primary me-1"></i> 
+                <span class="lang-en">Support</span>
+                <span class="lang-de">Support</span>
+            </p>
+        </div>
+    </div>
+    <a href="about.html" 
+           class="btn btn-primary rounded-pill py-3 px-5 text-white">
+        <span class="lang-en">Discover More</span>
+        <span class="lang-de">Mehr erfahren</span>
+    </a>
+</div>
+            <div class="row g-4 text-center align-items-center justify-content-center">
+                <div class="col-sm-4">
+                    <div class="bg-primary rounded p-4">
+                        <div class="d-flex align-items-center justify-content-center">
+                            <i class="bi bi-patch-check-fill text-dark" style="font-size: 3.2rem;" aria-hidden="true"></i>
+                        </div>
+                        <div class="w-100 d-flex align-items-center justify-content-center">
+                            <p class="text-white mb-0">
+                                <span class="lang-en">Satisfaction is our standard</span>
+                                <span class="lang-de">Zufriedenheit ist unser Anspruch</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="bg-dark rounded p-4">
+                        <div class="d-flex align-items-center justify-content-center">
+                            <span class="counter-value fs-1 fw-bold text-white" data-toggle="counter-up">14</span>
+                            <h4 class="text-white fs-1 mb-0" style="font-weight: 600; font-size: 25px;">+</h4>
+                        </div>
+                        <div class="w-100 d-flex align-items-center justify-content-center">
+                            <p class="mb-0">
+                                <span class="lang-en">Years Of Experience</span>
+                                <span class="lang-de">Jahre Erfahrung</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="bg-primary rounded p-4">
+                        <div class="d-flex align-items-center justify-content-center">
+                            <span class="counter-value fs-1 fw-bold text-dark" data-toggle="counter-up">20</span>
+                            <h4 class="text-dark fs-1 mb-0" style="font-weight: 600; font-size: 25px;">+</h4>
+                        </div>
+                        <div class="w-100 d-flex align-items-center justify-content-center">
+                            <p class="text-white mb-0">
+                                <span class="lang-en">Team Members</span>
+                                <span class="lang-de">Teammitglieder</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- HERO SECTION -->
+<div class="container-fluid py-5 bg-white border-bottom">
+    <div class="container py-4">
+        <div class="row align-items-center g-5">
+            <!-- Left Text Column -->
+            <div class="col-lg-7">
+                <span class="text-primary fw-bold fs-5 text-uppercase tracking-wider mb-3 d-block">
+                    <span class="lang-en">Technology works better together.</span>
+                    <span class="lang-de">Technologie entfaltet ihr Potenzial im Zusammenspiel.</span>
+                </span>
+                <h2 class="display-4 fw-bold mb-3 text-dark">
+                    <span class="lang-en">Trusted technology partners. Better solutions for your business.</span>
+                    <span class="lang-de">VerlÃ¤ssliche Technologiepartner. Bessere LÃ¶sungen fÃ¼r Ihr Unternehmen.</span>
+                </h2>
+                <p class="lead text-muted mb-4">
+                    <span class="lang-en">We work with trusted technology brands across IT, AV and workplace technology to help businesses find the right solutions for their needs.</span>
+                    <span class="lang-de">Wir arbeiten mit vertrauenswÃ¼rdigen Technologiemarken aus den Bereichen IT, AV und Arbeitsplatztechnologie zusammen, um Unternehmen dabei zu helfen, die passenden LÃ¶sungen fÃ¼r ihre Anforderungen zu finden.</span>
+                </p>
+            </div>
+            <!-- Right Professional Image Column -->
+            <div class="col-lg-5">
+                <div class="position-relative rounded-4 overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Tech partnership collaboration" class="img-fluid w-100 object-fit-cover" style="height: 360px;" loading="lazy" decoding="async">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION 2: WHY PARTNER WITH KLAMAN -->
+<div class="container-fluid py-5 bg-light">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-3">
+                <span class="lang-en">Why Partner with KLAMAN?</span>
+                    <span class="lang-de">Warum KLAMAN als Partner?</span>
+            </h2>
+            <p class="text-muted mx-auto" style="max-width: 700px;">
+                <span class="lang-en">Our technology partnerships give us access to a broad range of professional solutions, helping us match the right technology to each customer's requirements.</span>
+                    <span class="lang-de">Unsere Technologiepartnerschaften erÃ¶ffnen uns Zugang zu einem breiten Spektrum professioneller LÃ¶sungen. So finden wir fÃ¼r jeden Kunden die passende Technologie.</span>
+            </p>
+        </div>
+
+        <div class="row g-4 align-stretch">
+            <!-- Pillar 1 -->
+            <div class="col-md-6 col-lg-3 d-flex">
+                <div class="card w-100 border-0 shadow-sm p-4 rounded-4 d-flex flex-column">
+                    <div class="mb-3 text-primary">
+                        <i class="bi bi-shield-check fs-2"></i>
+                    </div>
+                    <h4 class="h5 fw-bold mb-2">
+                        <span class="lang-en">Trusted Quality</span>
+                        <span class="lang-de">GeprÃ¼fte QualitÃ¤t</span>
+                    </h4>
+                    <p class="text-muted small mb-0 mt-auto">
+                        <span class="lang-en">We work with established technology brands known for quality, reliability and innovation.</span>
+                        <span class="lang-de">Wir arbeiten mit etablierten Technologiemarken zusammen, die fÃ¼r QualitÃ¤t, ZuverlÃ¤ssigkeit und Innovation bekannt sind.</span>
+                    </p>
+                </div>
+            </div>
+            <!-- Pillar 2 -->
+            <div class="col-md-6 col-lg-3 d-flex">
+                <div class="card w-100 border-0 shadow-sm p-4 rounded-4 d-flex flex-column">
+                    <div class="mb-3 text-primary">
+                        <i class="bi bi-lightbulb fs-2"></i>
+                    </div>
+                    <h4 class="h5 fw-bold mb-2">
+                        <span class="lang-en">Expertise & Experience</span>
+                        <span class="lang-de">Kompetenz & Erfahrung</span>
+                    </h4>
+                    <p class="text-muted small mb-0 mt-auto">
+                        <span class="lang-en">Our team understands the technologies we provide and how they can be used in real business environments.</span>
+                        <span class="lang-de">Unser Team versteht die von uns bereitgestellten Technologien und weiÃŸ, wie sie in echten GeschÃ¤ftsumgebungen eingesetzt werden.</span>
+                    </p>
+                </div>
+            </div>
+            <!-- Pillar 3 -->
+            <div class="col-md-6 col-lg-3 d-flex">
+                <div class="card w-100 border-0 shadow-sm p-4 rounded-4 d-flex flex-column">
+                    <div class="mb-3 text-primary">
+                        <i class="bi bi-headset fs-2"></i>
+                    </div>
+                    <h4 class="h5 fw-bold mb-2">
+                        <span class="lang-en">End-to-End Support</span>
+                        <span class="lang-de">Rundum-Betreuung</span>
+                    </h4>
+                    <p class="text-muted small mb-0 mt-auto">
+                        <span class="lang-en">From selecting the right technology to implementation and ongoing support, we can help throughout the process.</span>
+                        <span class="lang-de">Von der Auswahl der richtigen Technologie bis hin zur Implementierung und kontinuierlichen Betreuung begleiten wir Sie im gesamten Prozess.</span>
+                    </p>
+                </div>
+            </div>
+            <!-- Pillar 4 (Fixed with Icon) -->
+            <div class="col-md-6 col-lg-3 d-flex">
+                <div class="card w-100 border-0 shadow-sm p-4 rounded-4 d-flex flex-column">
+                    <div class="mb-3 text-primary">
+                        <i class="bi bi-people fs-2"></i>
+                    </div>
+                    <h4 class="h5 fw-bold mb-2">
+                        <span class="lang-en">Long-Term Partnership</span>
+                        <span class="lang-de">Langfristige Partnerschaft</span>
+                    </h4>
+                    <p class="text-muted small mb-0 mt-auto">
+                        <span class="lang-en">We build lasting relationships with customers and technology providers to create long-term value.</span>
+                        <span class="lang-de">Wir pflegen dauerhafte Beziehungen zu Kunden und Technologieanbietern, um langfristigen Mehrwert zu schaffen.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PARTNERS SCROLLING SLIDER SECTION WITH CLEAN TITLE -->
+<div class="container-fluid py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-3">
+                <span class="lang-en">Our Technology Partners</span>
+                <span class="lang-de">Unsere Technologiepartner</span>
+            </h2>
+            <p class="text-muted mx-auto" style="max-width: 700px;">
+                <span class="lang-en">We work with established technology brands across IT, AV and communications.</span>
+                <span class="lang-de">Wir arbeiten mit etablierten Technologiemarken aus den Bereichen IT, AV und Kommunikation zusammen.</span>
+            </p>
+        </div>
+        
+        
+
+        <!-- Slider Container -->
+        <!-- The edge mask fades the strip in and out instead of letting the
+             container border slice a logo in half. The duplicate set is
+             aria-hidden because it is only there to keep the loop seamless. -->
+        <div class="klaman-partners__viewport" data-partners-viewport>
+            <div class="klaman-partners__track" data-partners-track style="--klaman-partner-cells: ;">
+                
+                    
+                        <div class="klaman-partners__item">
+                            <a class="klaman-partners__link" href="" target="_blank" rel="noopener noreferrer">
+                                <img class="klaman-partners__logo" src="img/" alt=" Logo" loading="lazy" decoding="async">
+                                <span class="visually-hidden"><span class="lang-en">(opens in a new tab)</span><span class="lang-de">(Ã¶ffnet in einem neuen Tab)</span></span>
+                            </a>
+                        </div>
+                    
+                
+            </div>
+        </div>
+
+        <!-- Keyboard-operable pause for the marquee (WCAG 2.2.2). Hidden until
+             focused; main.js keeps its label in sync with the site language. -->
+        <div class="text-center mt-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary klaman-partners__toggle visually-hidden-focusable" data-partners-toggle aria-pressed="false">
+                <span class="lang-en">Pause partner logos</span>
+                <span class="lang-de">Partnerlogos anhalten</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+/* =========================================================
+   Partner logo marquee
+   =========================================================
+   Two identical sets of logos sit in one track so that translating by -50%
+   lands exactly on the start of the copy, which is what makes the loop
+   seamless. this page renders both sets from a single list and writes the
+   cell count into --klaman-partner-cells, so the two halves cannot drift. */
+.klaman-partners__viewport {
+    position: relative;
+    width: 100%;
+    padding: 20px 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+}
+
+.klaman-partners__track {
+    display: flex;
+    flex-direction: row;
+    width: calc(300px * var(--klaman-partner-cells, 20));
+    animation: klamanPartnersScroll 55s linear infinite;
+    will-change: transform;
+}
+
+.klaman-partners__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 300px;
+    flex-shrink: 0;
+    height: 130px;
+    padding: 0 15px;
+}
+
+/* The whole 300px cell is the click target, not just the logo artwork. */
+.klaman-partners__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    border-radius: .5rem;
+    transition: transform .25s ease, opacity .25s ease;
+}
+
+.klaman-partners__link:hover,
+.klaman-partners__link:focus-visible {
+    transform: scale(1.08);
+    opacity: .8;
+}
+
+.klaman-partners__link:focus-visible {
+    outline: 2px solid #0d6efd;
+    outline-offset: -2px;
+}
+
+/* One height for the rectangular marks keeps the row optically even. The
+   square source files (Brother, Sennheiser, Shure) pad the wordmark with
+   empty canvas, so they need a larger box to end up the same visual size. */
+.klaman-partners__logo {
+    max-width: 220px;
+    max-height: 65px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.klaman-partners__logo--square {
+    max-width: 260px;
+    max-height: 110px;
+}
+
+/* Leftward travel: the eye meets each mark the same way it reads. */
+@keyframes klamanPartnersScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* Fallback for the rare browser without Element.animate() - the strip still
+   scrolls, it just cannot ease to a slow-down on hover. main.js adds
+   is-waapi once it has handed the animation over to the Web Animations API. */
+.klaman-partners__track.is-waapi {
+    animation: none;
+}
+
+.klaman-partners__track.is-paused {
+    animation-play-state: paused;
+}
+
+/* No motion: lay the marks out as a centred grid. The duplicate set is
+   dropped so no brand appears twice, and the pause control is pointless. */
+@media (prefers-reduced-motion: reduce) {
+    .klaman-partners__viewport {
+        -webkit-mask-image: none;
+        mask-image: none;
+        overflow: visible;
+    }
+    .klaman-partners__track {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        animation: none;
+    }
+    .klaman-partners__item--dup {
+        display: none;
+    }
+    .klaman-partners__toggle,
+    .klaman-partners__toggle:focus {
+        display: none;
+    }
+}
+</style>
+<!-- About End -->
+
+
+       <!-- Solutions Start -->
+<div id="Solutions" class="container-fluid service py-5">
+    <div class="container py-5">
+        <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+            <h2 class="display-4">
+              <span class="lang-en">Practical Solutions Designed to Keep Your Business Moving Forward</span>
+             <span class="lang-de">Praxisnahe LÃ¶sungen, die Ihr Unternehmen voranbringen</span>
+            </h2>
+        </div>
+        
+        <div class="row g-4 justify-content-center text-center">
+            
+            <!-- Solution 1 : IT Hardware & Procurement-->
+             <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="service-item bg-light rounded h-100 d-flex flex-column"
+        
+        >
+        <div class="service-img">
+             <img src="img/service-1.jpg" class="img-fluid w-100 rounded-top" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="service-content text-center p-4 d-flex flex-column justify-content-between flex-grow-1">
+             <div class="service-content-inner">
+                <a href="hardware.html" class="h4 mb-4 d-inline-flex text-start">
+                    <i class="fas fa-server fa-2x me-2"></i> 
+                    <span class="lang-en">IT Hardware & Procurement</span>
+                    <span class="lang-de">IT-Hardware & Beschaffung</span>
+                </a>
+                <p class="mb-4">
+                    <span class="lang-en">The right technology for your business, without the procurement headache.</span>
+                    <span class="lang-de">Die richtige Technologie fÃ¼r Ihr Unternehmen, ganz ohne Aufwand bei der Beschaffung.</span>
+                </p>
+             </div>
+             <div class="service-footer mt-auto pt-3">
+                 <a href="hardware.html" id="hardware-btn" class="btn rounded-pill py-2 px-4 service-cta"
+>
+                     <span class="lang-en">Learn More</span>
+                     <span class="lang-de">Mehr erfahren</span>
+                 </a>
+             </div>
+        </div>
+    </div>
+</div>
+
+
+            <!-- Service 2: Cloud Solutions -->
+           <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.3s">
+    <div class="service-item bg-light rounded h-100 d-flex flex-column" 
+        
+        >
+        <div class="service-img">
+             <img src="img/Cloud.jpg" class="img-fluid w-100 rounded-top" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="service-content text-center p-4 d-flex flex-column justify-content-between flex-grow-1">
+             <div class="service-content-inner">
+                <a href="cloud.html" class="h4 mb-4 d-inline-flex text-start">
+                    <i class="fas fa-cloud fa-2x me-2"></i> 
+                    <span class="lang-en">Microsoft & Cloud Solutions</span>
+                    <span class="lang-de">Microsoft & Cloud-LÃ¶sungen</span>
+                </a>
+                <p class="mb-4">
+                    <span class="lang-en">Make your business more connected, flexible and secure with the cloud.</span>
+                    <span class="lang-de">Machen Sie Ihr Unternehmen mit der Cloud vernetzter, flexibler und sicherer.</span>
+                </p>
+             </div>
+             <div class="service-footer mt-auto pt-3">
+                 <a href="cloud.html" id="cloud-btn" class="btn rounded-pill py-2 px-4 service-cta"
+>
+                     <span class="lang-en">Learn More</span>
+                     <span class="lang-de">Mehr erfahren</span>
+                 </a>
+             </div>
+        </div>
+    </div>
+</div>
+
+
+            <!-- Service 3: Cybersecurity -->
+            <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.5s">
+    <div class="service-item bg-light rounded h-100 d-flex flex-column" 
+        
+        >
+        <div class="service-img">
+             <img src="img/cybersecurity.jpg" class="img-fluid w-100 rounded-top" alt="Networking Solutions" loading="lazy" decoding="async">
+        </div>
+        <div class="service-content text-center p-4 d-flex flex-column justify-content-between flex-grow-1">
+             <div class="service-content-inner">
+                <a href="networking.html" class="h4 mb-4 d-inline-flex text-start">
+                    <i class="fas fa-network-wired fa-2x me-2"></i> 
+                    <span class="lang-en">Networking Solutions</span>
+                    <span class="lang-de">NetzwerklÃ¶sungen</span>
+                </a>
+                <p class="mb-4">
+                    <span class="lang-en">Reliable connectivity is the foundation of a connected business.</span>
+                    <span class="lang-de">ZuverlÃ¤ssige KonnektivitÃ¤t ist das Fundament eines vernetzten Unternehmens.</span>
+                </p>
+             </div>
+             <div class="service-footer mt-auto pt-3">
+                 <a href="networking.html" id="network-btn" class="btn rounded-pill py-2 px-4 service-cta"
+>
+                     <span class="lang-en">Learn More</span>
+                     <span class="lang-de">Mehr erfahren</span>
+                 </a>
+             </div>
+        </div>
+    </div>
+</div>
+
+
+            <!-- Service 4: Infrastructure -->
+            <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.7s">
+    <div class="service-item bg-light rounded h-100 d-flex flex-column" 
+        
+        >
+        <div class="service-img">
+             <img src="img/service-4.jpg" class="img-fluid w-100 rounded-top" alt="Security & Backup Solutions" loading="lazy" decoding="async">
+        </div>
+        <div class="service-content text-center p-4 d-flex flex-column justify-content-between flex-grow-1">
+             <div class="service-content-inner">
+                <a href="security.html" class="h4 mb-4 d-inline-flex text-start">
+                    <i class="fas fa-shield-alt fa-2x me-2"></i> 
+                    <span class="lang-en">Security & Backup Solutions</span>
+                    <span class="lang-de">Sicherheits- und Backup-LÃ¶sungen</span>
+                </a>
+                <p class="mb-4">
+                    <span class="lang-en">Protect your business before something goes wrong.</span>
+                    <span class="lang-de">SchÃ¼tzen Sie Ihr Unternehmen, bevor etwas schiefgeht.</span>
+                </p>
+             </div>
+             <div class="service-footer mt-auto pt-3">
+                 <a href="security.html" id="security-btn" class="btn rounded-pill py-2 px-4 service-cta"
+>
+                     <span class="lang-en">Learn More</span>
+                     <span class="lang-de">Mehr erfahren</span>
+                 </a>
+             </div>
+        </div>
+    </div>
+</div>
+
+
+        </div>
+
+        <!-- Collapsible Extra Services Row -->
+        <div class="collapse mt-4" id="moreServices">
+            <div class="row g-4 justify-content-center text-center">
+                
+                <!-- Card 1: IT Strategy -->
+                  <div class="col-md-6 col-lg-4 col-xl-3">
+    <div class="service-item bg-light rounded h-100 d-flex flex-column" 
+        
+        >
+        <div class="service-img">
+             <img src="img/Metting Room.jpg" class="img-fluid w-100 rounded-top" alt="AV & Meeting Room Solutions" loading="lazy" decoding="async">
+        </div>
+        <div class="service-content text-center p-4 d-flex flex-column justify-content-between flex-grow-1">
+             <div class="service-content-inner">
+                <a href="av.html" class="h4 mb-4 d-inline-flex text-start">
+                    <i class="fas fa-chalkboard-teacher fa-2x me-2"></i> 
+                    <span class="lang-en">AV & Meeting Room Solutions</span>
+                    <span class="lang-de">AV- und KonferenzraumlÃ¶sungen</span>
+                </a>
+                <p class="mb-4">
+                    <span class="lang-en">Meeting rooms that make collaboration easier.</span>
+                    <span class="lang-de">KonferenzrÃ¤ume, die Zusammenarbeit einfacher machen.</span>
+                </p>
+             </div>
+             <div class="service-footer mt-auto pt-3">
+                 <a href="av.html" id="av-btn" class="btn rounded-pill py-2 px-4 service-cta"
+>
+                     <span class="lang-en">Learn More</span>
+                     <span class="lang-de">Mehr erfahren</span>
+                 </a>
+             </div>
+        </div>
+    </div>
+</div>
+
+
+                <!-- Card 2: Network Setup & Monitoring -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+    <div class="service-item bg-light rounded h-100 d-flex flex-column" 
+        
+        >
+        <div class="service-img">
+             <img src="img/It_services.jpg" class="img-fluid w-100 rounded-top" alt="IT Services" loading="lazy" decoding="async">
+        </div>
+        <div class="service-content text-center p-4 d-flex flex-column justify-content-between flex-grow-1">
+             <div class="service-content-inner">
+                <a href="it-services.html" class="h4 mb-4 d-inline-flex text-start">
+                    <i class="fas fa-headset fa-2x me-2"></i> 
+                    <span class="lang-en">IT Services</span>
+                    <span class="lang-de">IT-Dienstleistungen</span>
+                </a>
+                <p class="mb-4">
+                    <span class="lang-en">Technology is easier when you have someone to rely on.</span>
+                    <span class="lang-de">Technologie ist einfacher, wenn man jemanden hat, auf den man sich verlassen kann.</span>
+                </p>
+             </div>
+             <div class="service-footer mt-auto pt-3">
+                 <a href="it-services.html" id="itservices-btn" class="btn rounded-pill py-2 px-4 service-cta"
+>
+                     <span class="lang-en">Learn More</span>
+                     <span class="lang-de">Mehr erfahren</span>
+                 </a>
+             </div>
+        </div>
+    </div>
+</div>
+
+
+                
+</div>
+</div>
+
+        <!-- Toggle Button -->
+        <div class="text-center mt-5 wow fadeInUp" data-wow-delay="0.2s">
+            <button class="btn btn-primary rounded-pill py-3 px-5 text-white" 
+                    type="button" 
+                    data-bs-toggle="collapse" 
+                    data-bs-target="#moreServices" 
+                    aria-expanded="false" 
+                    aria-controls="moreServices">
+                <span class="lang-en">More Solutions</span>
+                <span class="lang-de">Weitere Leistungen</span>
+            </button>
+        </div>
+
+    </div>
+</div>
+<!-- Solutions End -->
+
+
+       <!-- Services -->
+<div id="Services" class="container-fluid project">
+    <div class="container">
+        <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+            <h2 class="display-4">
+                <span class="lang-en">Expert Services for Your Technology</span>
+                    <span class="lang-de">Professionelle Services fÃ¼r Ihre Technologie</span>
+            </h2>
+        </div>
+        
+        <div class="project-carousel owl-carousel wow fadeInUp" data-wow-delay="0.1s">
+            
+            <!-- Item 1: Consulting -->
+            <div class="project-item h-100 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="project-img">
+                    <img src="img/Consulting.jpg" class="img-fluid w-100 rounded" style="height: 350px; object-fit: cover;" alt="Image" loading="lazy" decoding="async">
+                </div>
+                <div class="project-content bg-light rounded p-4">
+                    <div class="project-content-inner">
+                        <div class="project-icon mb-3"><i class="fas fa-search-plus fa-4x text-primary"></i></div>
+                        <p class="text-dark fs-5 mb-3">
+                         <span class="lang-en">Consulting</span>
+                         <span class="lang-de">Beratung</span>
+                        </p>
+                          <a href="#" class="h4">
+                           <span class="lang-en">Smart technology decisions start with the right advice.</span>
+                           <span class="lang-de">Kluge Technologieentscheidungen beginnen mit der richtigen Beratung.</span>
+                        </a>
+                        <div class="pt-4">
+                            <!-- Modal Trigger Button -->
+                            <a href="consulting.html" 
+                                    class="btn btn-primary rounded-pill py-3 px-5 text-white fw-semibold">
+                                <span class="lang-en">Read More</span>
+                                <span class="lang-de">Mehr erfahren</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2: Implementation -->
+            <div class="project-item h-100 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="project-img">
+                    <img src="img/solutions.jpg" class="img-fluid w-100 rounded" style="height: 350px; object-fit: cover;" alt="Image" loading="lazy" decoding="async">
+                </div>
+                <div class="project-content bg-light rounded p-4">
+                    <div class="project-content-inner">
+                        <div class="project-icon mb-3"><i class="fas fa-cogs fa-4x text-primary"></i></div>
+                        <p class="text-dark fs-5 mb-3">
+                          <span class="lang-en">Implementation</span>
+                            <span class="lang-de">Implementierung</span>
+                            </p>
+                        <a href="#" class="h4">
+                              <span class="lang-en">Turning plans into working technology that delivers.</span>
+                           <span class="lang-de">Wir machen aus PlÃ¤nen funktionierende LÃ¶sungen mit messbarem Nutzen.</span>
+                           </a>
+                        <div class="pt-4">
+                            <!-- Modal Trigger Button -->
+                            <a href="implementation.html" 
+                                    class="btn btn-primary rounded-pill py-3 px-5 text-white fw-semibold">
+                                <span class="lang-en">Read More</span>
+                                <span class="lang-de">Mehr erfahren</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3: Managed Services -->
+            <div class="project-item h-100 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="project-img">
+                    <img src="img/Managed Services.jpg" class="img-fluid w-100 rounded" style="height: 350px; object-fit: cover;" alt="Image" loading="lazy" decoding="async">
+                </div>
+                <div class="project-content bg-light rounded p-4">
+                    <div class="project-content-inner">
+                        <div class="project-icon mb-3"><i class="fas fa-server fa-4x text-primary"></i></div>
+                        <p class="text-dark fs-5 mb-3">
+                            <span class="lang-en">Managed Services</span>
+                            <span class="lang-de">Managed Services</span>
+                           </p>
+                           <a href="#" class="h4">
+                        <span class="lang-en">We manage your technology so you can focus on your business.</span>
+                     <span class="lang-de">Wir betreuen Ihre Technologie, damit Sie sich auf Ihr GeschÃ¤ft konzentrieren kÃ¶nnen.</span>
+                            </a>
+                        <div class="pt-4">
+                            <!-- Modal Trigger Button -->
+                            <a href="managed-services.html" 
+                                    class="btn btn-primary rounded-pill py-3 px-5 text-white fw-semibold">
+                                <span class="lang-en">Read More</span>
+                                <span class="lang-de">Mehr erfahren</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4: Support -->
+            <div class="project-item h-100 wow fadeInUp" data-wow-delay="0.7s">
+                <div class="project-img">
+                    <img src="img/Support5.jpg" class="img-fluid w-100 rounded" style="height: 350px; object-fit: cover;" alt="Support Image" loading="lazy" decoding="async">
+                </div>
+                <div class="project-content bg-light rounded p-4">
+                    <div class="project-content-inner">
+                        <div class="project-icon mb-3"><i class="fas fa-headset fa-4x text-primary"></i></div>
+                        <p class="text-dark fs-5 mb-3">
+                            <span class="lang-en">Support</span>
+                            <span class="lang-de">Support</span>
+                        </p>
+                        <a href="#" class="h4">
+                            <span class="lang-en">Help when you need it. Solutions when it matters.</span>
+                            <span class="lang-de">Hilfe, wenn Sie sie brauchen. LÃ¶sungen, wenn es darauf ankommt.</span>
+                        </a>
+                        <div class="pt-4">
+                            <!-- Modal Trigger Button -->
+                            <a href="support.html" 
+                                    class="btn btn-primary rounded-pill py-3 px-5 text-white fw-semibold">
+                                <span class="lang-en">Read More</span>
+                                <span class="lang-de">Mehr erfahren</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Services -->
+ <!-- Mission & FAQ Section Start -->
+<div id="faq" class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row g-5 align-items-center">
+            
+            <!-- Left Side: Mission & Typing Animation -->
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                <h2 class="display-5 fw-bold text-dark mb-2">
+                    <span class="lang-en">Our Mission in IT</span>
+                    <span class="lang-de">Unsere IT-Mission</span>
+                </h2>
+                <h2 class="display-4 fw-bold text-primary mb-4" style="min-height: 1.2em;">
+                    <span id="typed-text">Excel.</span>
+                </h2>
+                
+                <p class="text-secondary lh-base mb-4 fs-6">
+                    <span class="lang-en">At <strong>KLAMAN</strong>, we are committed to driving innovation and excellence in IT consulting and management. Our approach is centered around understanding Your unique business challenges and leveraging technology to create effective solutions.</span>
+                    <span class="lang-de">Bei <strong>KLAMAN</strong> setzen wir uns fÃ¼r Innovation und Exzellenz in der IT-Beratung und im IT-Management ein. Unser Ansatz basiert darauf, Ihre individuellen geschÃ¤ftlichen Herausforderungen zu verstehen und Technologien gezielt einzusetzen, um effektive LÃ¶sungen zu schaffen.</span>
+                </p>
+                
+                <p class="text-secondary lh-base mb-0 fs-6">
+                    <span class="lang-en">Our team of experts brings a wealth of knowledge and experience, ensuring that we deliver tailored strategies that align with Your objectives and foster sustainable growth.</span>
+                    <span class="lang-de">Unser Expertenteam bringt ein hohes MaÃŸ an Wissen und Erfahrung ein. So stellen wir sicher, dass wir maÃŸgeschneiderte Strategien liefern, die perfekt auf Ihre Ziele abgestimmt sind und nachhaltiges Wachstum fÃ¶rdern.</span>
+                </p>
+            </div>
+
+            <!-- Right Side: Accordion FAQ -->
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="accordion custom-faq-accordion" id="missionFaqAccordion">
+                    
+                    <!-- Question 1 -->
+                    <div class="accordion-item border-0 mb-3 rounded-4 overflow-hidden bg-light">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button collapsed bg-light text-dark fw-semibold fs-5 p-4 border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                <span class="lang-en">What sets our IT consulting services apart?</span>
+                                <span class="lang-de">Was zeichnet unsere IT-Beratung aus?</span>
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#missionFaqAccordion">
+                            <div class="accordion-body text-secondary lh-lg pt-0 px-4 pb-4">
+                                <span class="lang-en">Our IT consulting services are defined by our deep technical expertise, comprehensive approach to problem-solving, and commitment to understanding the specific needs of our clients, ensuring we deliver custom, effective solutions.</span>
+                                <span class="lang-de">Unsere IT-Beratung zeichnet sich durch fundierte technische Expertise, einen ganzheitlichen ProblemlÃ¶sungsansatz und das tiefe VerstÃ¤ndnis fÃ¼r die spezifischen BedÃ¼rfnisse unserer Kunden aus â€“ fÃ¼r passgenaue und wirksame LÃ¶sungen.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="accordion-item border-0 mb-3 rounded-4 overflow-hidden bg-light">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed bg-light text-dark fw-semibold fs-5 p-4 border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                <span class="lang-en">How do we ensure the success of IT projects?</span>
+                                <span class="lang-de">Wie stellen wir den Erfolg von IT-Projekten sicher?</span>
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#missionFaqAccordion">
+                            <div class="accordion-body text-secondary lh-lg pt-0 px-4 pb-4">
+                                <span class="lang-en">Success in IT projects hinges on our meticulous planning, use of cutting-edge technologies, and a collaborative approach that involves regular client engagement to ensure that every project aligns with their vision and business goals.</span>
+                                <span class="lang-de">Der Erfolg von IT-Projekten basiert auf sorgfÃ¤ltiger Planung, dem Einsatz modernster Technologien und einer engen Zusammenarbeit mit unseren Kunden, um sicherzustellen, dass jedes Projekt ihren Zielen entspricht.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="accordion-item border-0 mb-3 rounded-4 overflow-hidden bg-light">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed bg-light text-dark fw-semibold fs-5 p-4 border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                <span class="lang-en">What ongoing support do we provide post-implementation?</span>
+                                <span class="lang-de">Welchen Support bieten wir nach der Implementierung?</span>
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#missionFaqAccordion">
+                            <div class="accordion-body text-secondary lh-lg pt-0 px-4 pb-4">
+                                <span class="lang-en">Post-implementation, we offer comprehensive support and maintenance services so that Your IT systems continue to run reliably and evolve in line with Your business needs, helping you build long-term value and efficiency.</span>
+                                <span class="lang-de">Nach der Implementierung bieten wir umfassende Support- und Wartungsdienste. So stellen wir sicher, dass Ihre IT-Systeme dauerhaft optimal funktionieren und sich mit Ihren geschÃ¤ftlichen Anforderungen weiterentwickeln.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="accordion-item border-0 mb-3 rounded-4 overflow-hidden bg-light">
+                        <h2 class="accordion-header" id="headingFour">
+                            <button class="accordion-button collapsed bg-light text-dark fw-semibold fs-5 p-4 border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                <span class="lang-en">How do we approach IT strategy and planning?</span>
+                                <span class="lang-de">Wie gehen wir an IT-Strategie und -Planung heran?</span>
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#missionFaqAccordion">
+                            <div class="accordion-body text-secondary lh-lg pt-0 px-4 pb-4">
+                                <span class="lang-en">Our approach to IT strategy and planning is holistic and forward-thinking, focusing on aligning IT capabilities with business goals, ensuring scalability, and preparing for future technological advancements and market shifts.</span>
+                                <span class="lang-de">Unser Ansatz fÃ¼r IT-Strategie und -Planung ist ganzheitlich und zukunftsorientiert. Wir richten IT-KapazitÃ¤ten an Ihren Unternehmenszielen aus, gewÃ¤hrleisten Skalierbarkeit und bereiten Sie auf technologische Entwicklungen vor.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Mission & FAQ Section End -->
+<!-- Ultra-Smooth Dual-Language Typing Effect Script -->
+<script>
+(function () {
+    const wordsEN = ["Innovate.", "Transform.", "Excel."];
+    const wordsDE = ["Innovieren.", "Transformieren.", "Exzellieren."];
+
+    let wordIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    const element = document.getElementById("typed-text");
+
+    if (!element) return;
+
+    // Helper function to check if German is active
+    function isGermanActive() {
+        const deContainer = document.querySelector(".lang-de");
+        if (!deContainer) return false;
+        
+        // Checks standard visibility (CSS display block/inline or active class)
+        return deContainer.classList.contains("active") || 
+               window.getComputedStyle(deContainer).display !== "none";
+    }
+
+    function type() {
+        // Select word array based on currently active language
+        const words = isGermanActive() ? wordsDE : wordsEN;
+        
+        // Ensure index stays safely within range if switching languages mid-animation
+        const currentWord = words[wordIdx % words.length];
+
+        if (isDeleting) {
+            // Delete character by character
+            element.textContent = currentWord.substring(0, charIdx - 1);
+            charIdx--;
+        } else {
+            // Add character by character
+            element.textContent = currentWord.substring(0, charIdx + 1);
+            charIdx++;
+        }
+
+        // Precise Timing
+        let delay = isDeleting ? 45 : 90; 
+
+        // Pauses
+        if (!isDeleting && charIdx >= currentWord.length) {
+            delay = 1800; // Hold full word
+            isDeleting = true;
+        } else if (isDeleting && charIdx <= 0) {
+            isDeleting = false;
+            wordIdx = (wordIdx + 1) % words.length;
+            delay = 350;  // Pause before starting next word
+        }
+
+        setTimeout(type, delay);
+    }
+
+    // Initial load delay
+    setTimeout(type, 500);
+})();
+</script>
+        <!-- Contact Start -->
+<div id="contact" class="container-fluid contact py-5">
+    <div class="container pb-5">
+        <div class="row g-5">
+            <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.1s">
+                <div class="contact-item">
+                    <div class="pb-5">
+                        <h4 class="text-primary">
+                            <span class="lang-en">Contact Us</span>
+                            <span class="lang-de">Kontaktieren Sie uns</span>
+                        </h4>
+                        <h2 class="display-4 mb-4">
+                            <span class="lang-en">Get In Touch With Us</span>
+                            <span class="lang-de">Treten Sie mit uns in Kontakt</span>
+                        </h2>
+                    </div>
+
+                    <!-- Address Item -->
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="btn-lg-square bg-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 60px; height: 60px;">
+                            <i class="fa fa-home text-white fs-4"></i>
+                        </div>
+                        <div class="ms-4 text-start">
+                            <h4 class="mb-1">
+                                <span class="lang-en">Address</span>
+                                <span class="lang-de">Adresse</span>
+                            </h4>
+                            <p class="mb-0 text-muted">Ferdinand-Porsche-StraÃŸe, 13 60386 Frankfurt am Main</p>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Item -->
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="btn-lg-square bg-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 60px; height: 60px;">
+                            <i class="fa fa-phone-alt text-white fs-4"></i>
+                        </div>
+                        <div class="ms-4 text-start">
+                            <h4 class="mb-1">
+                                <span class="lang-en">Phone</span>
+                                <span class="lang-de">Telefon</span>
+                            </h4>
+                            <p class="mb-0 text-muted">+49 69 348666 80</p>
+                        </div>
+                    </div>
+
+                    <!-- Email Item -->
+                    <div class="d-flex align-items-center mb-0">
+                        <div class="btn-lg-square bg-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 60px; height: 60px;">
+                            <i class="fa fa-envelope-open text-white fs-4"></i>
+                        </div>
+                        <div class="ms-4 text-start">
+                            <h4 class="mb-1">
+                                <span class="lang-en">Email</span>
+                                <span class="lang-de">E-Mail</span>
+                            </h4>
+                            <p class="mb-0 text-muted">sales-delivery@klaman.de</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Section -->
+            <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.3s">
+
+                
+                <div class="alert alert- alert-dismissible fade show mb-4" role="alert" data-contact-alert>
+                    <span class="lang-en"></span>
+                    <span class="lang-de"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                
+
+                <form action="send-contact.html" method="POST" novalidate data-contact-form>
+                    <input type="hidden" name="csrf_token" value="">
+                    <input type="hidden" name="lang" value="en" data-contact-lang>
+                    <div class="d-none" aria-hidden="true">
+                        <label for="website">Website</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-lg-12 col-xl-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" required>
+                                <label for="name">
+                                    <span class="lang-en">Your Name</span>
+                                    <span class="lang-de">Ihr Name</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12 col-xl-6">
+                            <div class="form-floating">
+                                <input type="email" class="form-control" id="email" name="email" placeholder="Your Email" required>
+                                <label for="email">
+                                    <span class="lang-en">Your Email</span>
+                                    <span class="lang-de">Ihre E-Mail-Adresse</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12 col-xl-6">
+                            <div class="form-floating">
+                                <input type="tel" class="form-control" id="phone" name="phone" placeholder="Your Phone">
+                                <label for="phone">
+                                    <span class="lang-en">Your Phone</span>
+                                    <span class="lang-de">Ihre Telefonnummer</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12 col-xl-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="project" name="project" placeholder="Your Project">
+                                <label for="project">
+                                    <span class="lang-en">Your Project</span>
+                                    <span class="lang-de">Ihr Projekt</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="subject" name="subject" placeholder="Subject">
+                                <label for="subject">
+                                    <span class="lang-en">Subject</span>
+                                    <span class="lang-de">Betreff</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <textarea class="form-control" placeholder="Leave a message here" id="message" name="message" style="height: 160px" required></textarea>
+                                <label for="message">
+                                    <span class="lang-en">Message</span>
+                                    <span class="lang-de">Ihre Nachricht</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <button class="btn btn-primary w-100 py-3" type="submit">
+                                <span class="lang-en">Send Message</span>
+                                <span class="lang-de">Nachricht senden</span>
+                            </button>
+                            <p class="text-muted small mt-3 mb-0">
+                                <i class="fa fa-lock me-1"></i>
+                                <span class="lang-en">Your details are used only to answer your enquiry.</span>
+                                <span class="lang-de">Ihre Angaben werden ausschliesslich zur Beantwortung Ihrer Anfrage verwendet.</span>
+                            </p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Contact End -->
+
+
+         <!-- Footer Start -->
+<div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
+    <div class="container py-5">
+        <div class="row g-5">
+            
+           <!-- 1ST COLUMN: EXPLORE -->
+<div class="col-md-6 col-lg-4">
+    <div class="footer-item d-flex flex-column">
+        <h4 class="text-white mb-4">
+            <span class="lang-en">Explore</span>
+            <span class="lang-de">Entdecken</span>
+        </h4>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Home</span>
+            <span class="lang-de">Startseite</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Services</span>
+            <span class="lang-de">Leistungen</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">About Us</span>
+            <span class="lang-de">Ãœber uns</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Solutions</span>
+            <span class="lang-de">LÃ¶sungen</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Contact Us</span>
+            <span class="lang-de">Kontakt</span>
+        </a>
+    </div>
+</div>
+
+           <!-- 2ND COLUMN: LEGAL -->
+<div class="col-md-6 col-lg-4">
+    <div class="footer-item d-flex flex-column">
+        <h4 class="text-white mb-4">
+            <span class="lang-en">Legal</span>
+            <span class="lang-de">Rechtliches</span>
+        </h4>
+        <a href="impressum.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Imprint</span>
+            <span class="lang-de">Impressum</span>
+        </a>
+        <a href="nutzungsbedingungen.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Terms and Conditions</span>
+            <span class="lang-de">Nutzungsbedingungen</span>
+        </a>
+        <a href="datenschutzerklaerung.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Privacy Policy</span>
+            <span class="lang-de">DatenschutzerklÃ¤rung</span>
+        </a>
+        <a href="cookie.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Cookie Policy (EU)</span>
+            <span class="lang-de">Cookie-Richtlinie (EU)</span>
+        </a>
+        <a href="agb.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Terms of Service (AGB)</span>
+            <span class="lang-de">AGB</span>
+        </a>
+    </div>
+</div>
+
+            
+<!-- 3RD COLUMN: CONTACT INFO -->
+<div class="col-md-6 col-lg-4 text-center text-md-start">
+    <div class="footer-item d-flex flex-column align-items-center text-center">
+        <h4 class="text-white mb-4">
+            <span class="lang-en">Contact Info</span>
+            <span class="lang-de">Kontaktinformationen</span>
+        </h4>
+        <a href="https://www.google.com/maps/place/KLAMAN/@50.1216436,8.759135,532m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47bd0fb2940c23f3:0x6b5c67e9be8b1b93!8m2!3d50.1216436!4d8.759135!16s%2Fg%2F11yd_kzck_?hl=en&entry=ttu&g_ep=EgoyMDI2MDcyNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="text-white-50 text-decoration-none d-flex align-items-center mb-2">
+    <i class="fa fa-map-marker-alt text-primary me-2"></i>
+    <span> Frankfurt am Main, Deutschland</span>
+</a><br>
+        <a href="mailto:Sales-Delivery@klaman.de" class="text-white-50 text-decoration-none">
+    <i class="fas fa-envelope text-primary me-2"></i>Sales-Delivery@klaman.de
+</a><br>
+        <a href="tel:+496934866680" class="mb-3 text-white-50 text-decoration-none">
+    <i class="fas fa-phone text-primary me-2"></i> +49 69 348666 80
+</a><br>
+        
+        <!-- Social Icons: LinkedIn & XING (Opens in new tab) -->
+        <div class="d-flex align-items-center justify-content-center pt-2">
+            <a class="btn btn-light btn-md-square me-2" href="https://www.linkedin.com/company/klamangmbh/posts/?feedView=all" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a class="btn btn-light btn-md-square me-0" href="https://www.xing.com/pages/klaman-ug" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-xing"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+        </div>
+    </div>
+</div>
+<!-- Footer End -->
+
+<!-- Copyright Start -->
+<div class="container-fluid copyright py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-12 text-center text-body">
+                <span>&copy; KLAMAN 2026</span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Copyright End -->
+<!-- Back to Top -->
+<a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>   
+
+<!-- JavaScript Libraries -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="lib/wow/wow.min.js"></script>
+<script src="lib/waypoints/waypoints.min.js"></script>
+<script src="lib/counterup/counterup.min.js"></script>
+<script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+<!-- Template Javascript -->
+<script src="js/main.js"></script>
+
+</body>
+</html>
+
+       
+

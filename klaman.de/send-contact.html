@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt | KLAMAN</title>
+  <link rel="icon" href="img/favicon.webp" type="image/webp">
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="bg-white rounded p-5 shadow-sm text-center">
+          <h1 class="h3 mb-3">
+            <span class="lang-en">Thank you</span>
+            <span class="lang-de">Vielen Dank</span>
+          </h1>
+          <p class="mb-4">
+            <span class="lang-en">This is a static design version of the website. The contact form is not connected to a backend on GitHub Pages.</span>
+            <span class="lang-de">Dies ist eine statische Design-Version der Website. Das Kontaktformular ist auf GitHub Pages nicht mit einem Backend verbunden.</span>
+          </p>
+          <p class="mb-4">
+            <span class="lang-en">Please contact us directly at</span>
+            <span class="lang-de">Bitte kontaktieren Sie uns direkt unter</span>
+            <a href="mailto:sales-delivery@klaman.de">sales-delivery@klaman.de</a>.
+          </p>
+          <a class="btn btn-primary rounded-pill py-2 px-4" href="index.html#contact">
+            <span class="lang-en">Back to contact</span>
+            <span class="lang-de">ZurǬck zum Kontakt</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var stored = null;
+      try { stored = localStorage.getItem('site_lang_v2'); } catch(e){}
+      var lang = stored === 'en' ? 'en' : 'de';
+      document.documentElement.classList.add('lang-' + lang);
+      document.documentElement.lang = lang;
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="de">
+
+    <head>
+        <meta charset="utf-8">
+        <script>
+        /* Always start a fresh page load at the top.
+           Browsers restore the previous scroll offset on reload, which leaves
+           a visitor halfway down the page after a refresh. Setting
+           scrollRestoration to manual has to happen here, in the head and
+           before the body renders - doing it at the end of the document shows
+           the old position for a frame first.
+
+           Two deliberate exceptions:
+             - back/forward navigation keeps the browser's own restoration,
+               because landing at the top of a page you just came back from is
+               worse than the problem being solved here.
+             - a URL with a hash is left alone, so in-page links from the
+               navbar (#Solutions, #faq, #contact) still land on their target.
+
+           style.css sets html { scroll-behavior: smooth }, so the inline
+           override is what keeps this from animating on load. */
+        (function () {
+            "use strict";
+
+            var nav = null;
+            if (window.performance && performance.getEntriesByType) {
+                nav = performance.getEntriesByType('navigation')[0];
+            }
+            var type = nav && nav.type ? nav.type : 'navigate';
+
+            if (type === 'back_forward' || window.location.hash) { return; }
+
+            if ('scrollRestoration' in window.history) {
+                window.history.scrollRestoration = 'manual';
+            }
+
+            var root = document.documentElement;
+            root.style.scrollBehavior = 'auto';
+            window.scrollTo(0, 0);
+            root.style.removeProperty('scroll-behavior');
+        })();
+        </script>
+        <title>Über uns | KLAMAN Frankfurt</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+        <meta name="description" content="KLAMAN aus Frankfurt: seit 2012 unterstützen wir Unternehmen mit IT, AV, Arbeitsplatztechnik und professionellen Services.">
+        <meta name="keywords" content="IT Systemhaus Frankfurt, Managed Services, IT Beratung, Cloud, Cybersecurity, Netzwerk, AV Technik, KLAMAN">
+        <meta name="author" content="KLAMAN">
+        <meta name="robots" content="index, follow, max-image-preview:large">
+        <link rel="canonical" href="https://klaman.de/about.html">
+
+        <!-- Open Graph / social sharing -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="KLAMAN">
+        <meta property="og:locale" content="de_DE">
+        <meta property="og:locale:alternate" content="en_US">
+        <meta property="og:title" content="Über uns | KLAMAN Frankfurt">
+        <meta property="og:description" content="KLAMAN aus Frankfurt: seit 2012 unterstützen wir Unternehmen mit IT, AV, Arbeitsplatztechnik und professionellen Services.">
+        <meta property="og:url" content="https://klaman.de/about.html">
+        <meta property="og:image" content="https://klaman.de/img/hero.jpg">
+        <meta property="og:image:width" content="1920">
+        <meta property="og:image:height" content="1280">
+        <meta name="twitter:image" content="https://klaman.de/img/hero.jpg">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="theme-color" content="#00b4d8">
+
+        <!-- Favicons -->
+        <link rel="icon" href="img/favicon.webp" type="image/webp">
+        <link rel="apple-touch-icon" href="img/logo-dark.png">
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"> 
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+
+        <script>
+        // Single source of truth for the language. The class lives on <html> and
+        // is applied before the body renders, so there is no flash of the wrong
+        // language. German is the default for a Frankfurt-based company.
+        (function () {
+            // Key is versioned: the previous key may still hold an 'en' from an
+            // earlier visit, and German should win on a direct visit. Bumping it
+            // invalidates that stored choice once; switching to English still
+            // persists from here on.
+            var KEY = 'site_lang_v2';
+            var stored;
+            try { stored = localStorage.getItem(KEY); } catch (e) { stored = null; }
+
+            var lang = (stored === 'en') ? 'en' : 'de';
+            document.documentElement.classList.add('lang-' + lang);
+            document.documentElement.lang = lang;
+
+            window.currentLang = lang;
+            window.setLanguage = function (next) {
+                next = (next === 'en') ? 'en' : 'de';
+                document.documentElement.classList.remove('lang-de', 'lang-en');
+                document.documentElement.classList.add('lang-' + next);
+                document.documentElement.lang = next;
+                window.currentLang = next;
+                try { localStorage.setItem(KEY, next); } catch (e) {}
+                document.dispatchEvent(new CustomEvent('languagechange', { detail: { lang: next } }));
+            };
+
+            // Wire the buttons here rather than in main.js: main.js starts with
+            // })(jQuery) and dies outright if the jQuery CDN is slow or blocked,
+            // which used to leave the switcher dead with no error visible.
+            document.addEventListener('DOMContentLoaded', function () {
+                var buttons = document.querySelectorAll('[data-set-lang]');
+                for (var i = 0; i < buttons.length; i++) {
+                    buttons[i].addEventListener('click', function (event) {
+                        event.preventDefault();
+                        window.setLanguage(this.getAttribute('data-set-lang'));
+                    });
+                }
+            });
+        })();
+        </script>
+    </head>
+
+    <body>
+
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+
+        <!-- Topbar Start -->
+        <div class="container-fluid topbar px-0 d-none d-lg-block">
+            <div class="container px-0">
+                <div class="row gx-0 align-items-center" style="height: 45px;">
+                    <div class="col-lg-8 text-center text-lg-start mb-lg-0">
+                        <div class="d-flex flex-wrap">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Ferdinand-Porsche-Stra%C3%9Fe+13+60386+Frankfurt+am+Main" target="_blank" rel="noopener noreferrer" class="text-muted me-4"><i class="fas fa-map-marker-alt text-primary me-2"></i>Ferdinand-Porsche-Straße 13 60386 Frankfurt am Main</a>
+                            <a href="tel:+496934866680" class="text-muted me-4"><i class="fas fa-phone-alt text-primary me-2"></i>+49 69 348666 80</a>
+                            <a href="mailto:Sales-Delivery@klaman.de" class="text-muted me-0"><i class="fas fa-envelope text-primary me-2"></i>Sales-Delivery@klaman.de</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 text-center text-lg-end">
+                      <div class="d-flex align-items-center justify-content-end">
+                          <a href="https://www.linkedin.com/company/klamangmbh/posts/?feedView=all" target="_blank" class="btn btn-primary btn-square rounded-circle nav-fill me-3"><i class="fab fa-linkedin-in text-white"></i></a>
+                          <a href="https://www.xing.com/pages/klaman-ug" target="_blank" class="btn btn-primary btn-square rounded-circle nav-fill me-0"><i class="fab fa-xing text-white"></i></a>
+                      </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Topbar End -->
+
+
+        <!-- Navbar & Hero Start -->
+        <div class="container-fluid sticky-top px-0">
+            <div class="position-absolute bg-dark" style="left: 0; top: 0; width: 100%; height: 100%;">
+            </div>
+            <div class="container px-0">
+                <nav class="navbar navbar-expand-lg navbar-dark bg-white py-3 px-4">
+                    <a href="index.html" class="navbar-brand p-0">
+                      <img src="img/logo-dark.png" alt="KLAMAN" style="max-height: 50px;" width="160" height="50">
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                        <span class="fa fa-bars"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarCollapse">
+    <div class="navbar-nav ms-auto py-0">
+        <a href="index.html#home" class="nav-item nav-link">
+            <span class="lang-en">Home</span>
+            <span class="lang-de">Startseite</span>
+        </a>
+        <a href="index.html#about" class="nav-item nav-link">
+            <span class="lang-en">About</span>
+            <span class="lang-de">Über uns</span>
+        </a>
+        <a href="index.html#Solutions" class="nav-item nav-link">
+            <span class="lang-en">Solutions</span>
+            <span class="lang-de">Lösungen</span>
+        </a>
+        <a href="index.html#Services" class="nav-item nav-link">
+            <span class="lang-en">Services</span>
+            <span class="lang-de">Leistungen</span>
+        </a>
+
+        <a href="index.html#contact" class="nav-item nav-link">
+            <span class="lang-en">Contact</span>
+            <span class="lang-de">Kontakt</span>
+        </a>
+    </div>
+</div>
+                         <!-- Language Switcher -->
+<div class="d-flex align-items-center ms-lg-3 me-lg-2 lang-switcher" role="group" aria-label="Sprache wählen / Language">
+    <button type="button" class="lang-btn" data-set-lang="de" aria-label="Auf Deutsch wechseln">
+        <span class="lang-de">DE</span>
+        <span class="lang-en">DE</span>
+    </button>
+    <span class="lang-divider" aria-hidden="true"></span>
+    <button type="button" class="lang-btn" data-set-lang="en" aria-label="Switch to English">
+        <span class="lang-en">EN</span>
+        <span class="lang-de">EN</span>
+    </button>
+</div>
+                        <div class="d-flex align-items-center flex-nowrap pt-xl-0">
+    <a href="https://outlook.office.com/book/KlamanGmbH@klaman.de/" target="_blank" rel="noopener noreferrer" class="btn btn-primary rounded-pill py-2 px-4 ms-lg-4">
+        <span class="lang-en">Book an Appointment</span>
+        <span class="lang-de">Termin buchen</span>
+    </a>
+</div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        
+<!-- Page Header Start -->
+<div class="container-fluid bg-breadcrumb"></div>
+<!-- Page Header End -->
+
+<!-- Page Body Start -->
+<div class="container py-5">
+    <div class="mb-5">
+    <h1 class="display-6 fw-bold mb-3">
+        <span class="lang-en">About KLAMAN</span>
+        <span class="lang-de">Über KLAMAN</span>
+    </h1>
+</div>
+
+    
+    <div class="mb-5">
+        <h4 class="fw-bold text-dark mb-3">
+            <span class="lang-en">Our Story</span>
+            <span class="lang-de">Unsere Geschichte</span>
+        </h4>
+        <p class="fw-semibold text-primary mb-3">
+            <span class="lang-en">Built around technology. Driven by customer needs.</span>
+            <span class="lang-de">Auf Technologie ausgerichtet. An Kundenbedürfnissen orientiert.</span>
+        </p>
+        <p>
+            <span class="lang-en">KLAMAN began in 2012 with a focus on helping businesses navigate an increasingly complex technology environment.</span>
+            <span class="lang-de">KLAMAN wurde 2012 mit dem Fokus gegründet, Unternehmen dabei zu helfen, sich in einer zunehmend komplexen Technologieumgebung zurechtzufinden.</span>
+        </p>
+        <p>
+            <span class="lang-en">Since then, our approach has remained simple: <strong>Understand the requirement. Find the right solution. Make it work. Support it.</strong></span>
+            <span class="lang-de">Seither ist unser Ansatz unverändert geblieben: <strong>Anforderung verstehen. Die richtige Lösung finden. Zum Laufen bringen. Betreuen.</strong></span>
+        </p>
+        <p class="mb-0">
+            <span class="lang-en">Today, KLAMAN brings together IT, AV, workplace technology and professional services to help businesses build reliable technology environments.</span>
+            <span class="lang-de">Heute vereint KLAMAN IT, AV, Arbeitsplatztechnologie und professionelle Services, um Unternehmen beim Aufbau zuverlässiger Technologieumgebungen zu unterstützen.</span>
+        </p>
+    </div>
+
+    <div class="mb-5">
+        <h4 class="fw-bold text-dark mb-3">
+            <span class="lang-en">What We Do</span>
+            <span class="lang-de">Was wir tun</span>
+        </h4>
+        <p class="fw-semibold text-primary mb-4">
+            <span class="lang-en">More than supplying technology. We support your business.</span>
+            <span class="lang-de">Mehr als nur Technologie liefern. Wir unterstützen Ihr Unternehmen.</span>
+        </p>
+        
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="p-3 bg-light rounded-3 border h-100">
+                    <h6 class="fw-bold text-dark mb-1">
+                        <span class="lang-en">Consulting</span>
+                        <span class="lang-de">Beratung</span>
+                    </h6>
+                    <small class="text-muted">
+                        <span class="lang-en">Understand your requirements and identify the right approach.</span>
+                        <span class="lang-de">Ihre Anforderungen verstehen und den richtigen Ansatz identifizieren.</span>
+                    </small>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-3 bg-light rounded-3 border h-100">
+                    <h6 class="fw-bold text-dark mb-1">
+                        <span class="lang-en">Implementation</span>
+                        <span class="lang-de">Implementierung</span>
+                    </h6>
+                    <small class="text-muted">
+                        <span class="lang-en">Put the solution into place and make sure everything works together.</span>
+                        <span class="lang-de">Die Lösung einführen und sicherstellen, dass alles reibungslos zusammenarbeitet.</span>
+                    </small>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-3 bg-light rounded-3 border h-100">
+                    <h6 class="fw-bold text-dark mb-1">
+                        <span class="lang-en">Managed Services</span>
+                        <span class="lang-de">Managed Services</span>
+                    </h6>
+                    <small class="text-muted">
+                        <span class="lang-en">Keep your technology environment reliable and maintained.</span>
+                        <span class="lang-de">Ihre Technologieumgebung zuverlässig und gewartet halten.</span>
+                    </small>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-3 bg-light rounded-3 border h-100">
+                    <h6 class="fw-bold text-dark mb-1">
+                        <span class="lang-en">Support</span>
+                        <span class="lang-de">Support</span>
+                    </h6>
+                    <small class="text-muted">
+                        <span class="lang-en">Get practical assistance when your technology needs attention.</span>
+                        <span class="lang-de">Praktische Unterstützung erhalten, wenn Ihre Technologie Aufmerksamkeit erfordert.</span>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-5">
+        <h4 class="fw-bold text-dark mb-3">
+            <span class="lang-en">Our Approach</span>
+            <span class="lang-de">Unser Ansatz</span>
+        </h4>
+        <p class="fw-semibold text-primary mb-3">
+            <span class="lang-en">We start with the business problem, not the product.</span>
+            <span class="lang-de">Wir beginnen beim Geschäftsproblem, nicht beim Produkt.</span>
+        </p>
+        <p class="mb-3">
+            <span class="lang-en">Every business works differently. That's why we first understand the situation before recommending technology:</span>
+            <span class="lang-de">Jedes Unternehmen arbeitet anders. Deshalb verstehen wir zuerst die Situation, bevor wir Technologie empfehlen:</span>
+        </p>
+        
+        <ul class="list-unstyled ps-2 mb-3">
+            <li class="mb-2"><strong><span class="lang-en">What you need:</span><span class="lang-de">Was Sie brauchen:</span></strong> <span class="lang-en">What problem are you actually trying to solve?</span><span class="lang-de">Welches Problem möchten Sie tatsächlich lösen?</span></li>
+            <li class="mb-2"><strong><span class="lang-en">Where you work:</span><span class="lang-de">Wo Sie arbeiten:</span></strong> <span class="lang-en">How will the technology be used in your real environment?</span><span class="lang-de">Wie wird die Technologie in Ihrer realen Umgebung eingesetzt?</span></li>
+            <li class="mb-2"><strong><span class="lang-en">What you already have:</span><span class="lang-de">Was Sie bereits haben:</span></strong> <span class="lang-en">How can new technology work with your existing infrastructure?</span><span class="lang-de">Wie kann neue Technologie mit Ihrer bestehenden Infrastruktur zusammenarbeiten?</span></li>
+            <li class="mb-2"><strong><span class="lang-en">Where you're going:</span><span class="lang-de">Wohin Sie gehen:</span></strong> <span class="lang-en">Will the solution continue to make sense as your business changes?</span><span class="lang-de">Macht die Lösung auch bei veränderter Geschäftslage weiterhin Sinn?</span></li>
+        </ul>
+        <p class="mb-0">
+            <span class="lang-en">Then we help you select, implement and support the technology that fits.</span>
+            <span class="lang-de">Danach helfen wir Ihnen bei der Auswahl, Implementierung und Betreuung der passenden Technologie.</span>
+        </p>
+    </div>
+
+    <div class="mb-5">
+        <h4 class="fw-bold text-dark mb-3">
+            <span class="lang-en">Our Technology Partners</span>
+            <span class="lang-de">Unsere Technologiepartner</span>
+        </h4>
+        <p class="fw-semibold text-primary mb-3">
+            <span class="lang-en">Strong partnerships. Better solutions.</span>
+            <span class="lang-de">Starke Partnerschaften. Bessere Lösungen.</span>
+        </p>
+        <p class="mb-3">
+            <span class="lang-en">We work with established technology brands across IT, AV, workplace technology and communications. Our partnerships give us access to professional technology from different manufacturers, allowing us to build solutions around customer requirements rather than forcing every business into the same setup.</span>
+            <span class="lang-de">Wir arbeiten mit etablierten Technologiemarken aus den Bereichen IT, AV, Arbeitsplatztechnologie und Kommunikation zusammen. Unsere Partnerschaften verschaffen uns Zugang zu professioneller Technologie verschiedener Hersteller, sodass wir Lösungen an den Kundenanforderungen ausrichten können, anstatt jedem Unternehmen dasselbe Setup aufzuzwingen.</span>
+        </p>
+        <div class="p-3 bg-light rounded-3 text-center border">
+            <span class="small fw-semibold text-muted">
+                LG · Atlona · Canon · AVer · Shure · Sennheiser · Brother · Epson · Jabra · Samsung
+            </span>
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <h4 class="fw-bold text-dark mb-3">
+            <span class="lang-en">Why KLAMAN</span>
+            <span class="lang-de">Warum KLAMAN</span>
+        </h4>
+        <p class="fw-semibold text-primary mb-3">
+            <span class="lang-en">Practical technology. Real support.</span>
+            <span class="lang-de">Praktische Technologie. Echter Support.</span>
+        </p>
+        
+        <div class="row g-3">
+            <div class="col-sm-6">
+                <div class="p-3 bg-light rounded-3 border h-100">
+                    <h6 class="fw-bold text-dark mb-1">
+                        <span class="lang-en">Practical Advice</span>
+                        <span class="lang-de">Praxisnahe Beratung</span>
+                    </h6>
+                    <small class="text-muted">
+                        <span class="lang-en">Technology recommendations based on real business requirements.</span>
+                        <span class="lang-de">Technologieempfehlungen basierend auf echten Geschäftsanforderungen.</span>
+                    </small>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="p-3 bg-light rounded-3 border h-100">
+                    <h6 class="fw-bold text-dark mb-1">
+                        <span class="lang-en">Broad Expertise</span>
+                        <span class="lang-de">Breite Expertise</span>
+                    </h6>
+                    <small class="text-muted">
+                        <span class="lang-en">IT, AV, networking, cloud, security and workplace technology.</span>
+                        <span class="lang-de">IT, AV, Netzwerk, Cloud, Security und Arbeitsplatztechnologie.</span>
+                    </small>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="p-3 bg-light rounded-3 border h-100">
+                    <h6 class="fw-bold text-dark mb-1">
+                        <span class="lang-en">End-to-End Support</span>
+                        <span class="lang-de">Rundum-Support</span>
+                    </h6>
+                    <small class="text-muted">
+                        <span class="lang-en">From initial consultation through implementation and ongoing support.</span>
+                        <span class="lang-de">Von der Erstberatung über die Implementierung bis zum fortlaufenden Support.</span>
+                    </small>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="p-3 bg-light rounded-3 border h-100">
+                    <h6 class="fw-bold text-dark mb-1">
+                        <span class="lang-en">Long-Term Relationships</span>
+                        <span class="lang-de">Langfristige Partnerschaften</span>
+                    </h6>
+                    <small class="text-muted">
+                        <span class="lang-en">We aim to remain a technology partner beyond the initial project.</span>
+                        <span class="lang-de">Wir streben an, auch nach dem ersten Projekt Ihr Technologiepartner zu bleiben.</span>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="p-4 bg-light rounded-3 border text-center mt-4">
+        <h5 class="fw-bold text-dark mb-2">
+            <span class="lang-en">Let's talk about your technology.</span>
+            <span class="lang-de">Lassen Sie uns über Ihre Technologie sprechen.</span>
+        </h5>
+        <p class="text-muted small mb-3">
+            <span class="lang-en">Whether you're upgrading your IT infrastructure, improving your meeting rooms or looking for ongoing technology support, KLAMAN can help you find the right approach.</span>
+            <span class="lang-de">Egal ob Sie Ihre IT-Infrastruktur modernisieren, Ihre Besprechungsräume verbessern oder kontinuierlichen Technologie-Support suchen – KLAMAN hilft Ihnen, den richtigen Ansatz zu finden.</span>
+        </p>
+        <p class="mb-1 fw-semibold text-primary">
+            <i class="fas fa-phone-alt me-2"></i>+49 69 348666 80
+        </p>
+        <p class="mb-1 fw-semibold text-primary">
+            <i class="fas fa-envelope me-2"></i>sales-delivery@klaman.de
+        </p>
+        <p class="mb-0 text-muted small">
+            <i class="fas fa-map-marker-alt me-2"></i>
+            <span class="lang-en">Frankfurt am Main, Germany</span>
+            <span class="lang-de">Frankfurt am Main, Deutschland</span>
+        </p>
+    </div>
+
+
+</div>
+<!-- Page Body End -->
+
+<!-- Footer Start -->
+<div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
+    <div class="container py-5">
+        <div class="row g-5">
+            
+           <!-- 1ST COLUMN: EXPLORE -->
+<div class="col-md-6 col-lg-4">
+    <div class="footer-item d-flex flex-column">
+        <h4 class="text-white mb-4">
+            <span class="lang-en">Explore</span>
+            <span class="lang-de">Entdecken</span>
+        </h4>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Home</span>
+            <span class="lang-de">Startseite</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Services</span>
+            <span class="lang-de">Leistungen</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">About Us</span>
+            <span class="lang-de">Über uns</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Solutions</span>
+            <span class="lang-de">Lösungen</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Contact Us</span>
+            <span class="lang-de">Kontakt</span>
+        </a>
+    </div>
+</div>
+
+           <!-- 2ND COLUMN: LEGAL -->
+<div class="col-md-6 col-lg-4">
+    <div class="footer-item d-flex flex-column">
+        <h4 class="text-white mb-4">
+            <span class="lang-en">Legal</span>
+            <span class="lang-de">Rechtliches</span>
+        </h4>
+        <a href="impressum.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Imprint</span>
+            <span class="lang-de">Impressum</span>
+        </a>
+        <a href="nutzungsbedingungen.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Terms and Conditions</span>
+            <span class="lang-de">Nutzungsbedingungen</span>
+        </a>
+        <a href="datenschutzerklaerung.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Privacy Policy</span>
+            <span class="lang-de">Datenschutzerklärung</span>
+        </a>
+        <a href="cookie.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Cookie Policy (EU)</span>
+            <span class="lang-de">Cookie-Richtlinie (EU)</span>
+        </a>
+        <a href="agb.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Terms of Service (AGB)</span>
+            <span class="lang-de">AGB</span>
+        </a>
+    </div>
+</div>
+
+            
+<!-- 3RD COLUMN: CONTACT INFO -->
+<div class="col-md-6 col-lg-4 text-center text-md-start">
+    <div class="footer-item d-flex flex-column align-items-center text-center">
+        <h4 class="text-white mb-4">
+            <span class="lang-en">Contact Info</span>
+            <span class="lang-de">Kontaktinformationen</span>
+        </h4>
+        <a href="https://www.google.com/maps/place/KLAMAN/@50.1216436,8.759135,532m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47bd0fb2940c23f3:0x6b5c67e9be8b1b93!8m2!3d50.1216436!4d8.759135!16s%2Fg%2F11yd_kzck_?hl=en&entry=ttu&g_ep=EgoyMDI2MDcyNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="text-white-50 text-decoration-none d-flex align-items-center mb-2">
+    <i class="fa fa-map-marker-alt text-primary me-2"></i>
+    <span> Frankfurt am Main, Deutschland</span>
+</a><br>
+        <a href="mailto:Sales-Delivery@klaman.de" class="text-white-50 text-decoration-none">
+    <i class="fas fa-envelope text-primary me-2"></i>Sales-Delivery@klaman.de
+</a><br>
+        <a href="tel:+496934866680" class="mb-3 text-white-50 text-decoration-none">
+    <i class="fas fa-phone text-primary me-2"></i> +49 69 348666 80
+</a><br>
+        
+        <!-- Social Icons: LinkedIn & XING (Opens in new tab) -->
+        <div class="d-flex align-items-center justify-content-center pt-2">
+            <a class="btn btn-light btn-md-square me-2" href="https://www.linkedin.com/company/klamangmbh/posts/?feedView=all" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a class="btn btn-light btn-md-square me-0" href="https://www.xing.com/pages/klaman-ug" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-xing"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+        </div>
+    </div>
+</div>
+<!-- Footer End -->
+
+<!-- Copyright Start -->
+<div class="container-fluid copyright py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-12 text-center text-body">
+                <span>&copy; KLAMAN 2026</span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Copyright End -->
+<!-- Back to Top -->
+<a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>   
+
+<!-- JavaScript Libraries -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="lib/wow/wow.min.js"></script>
+<script src="lib/waypoints/waypoints.min.js"></script>
+<script src="lib/counterup/counterup.min.js"></script>
+<script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+<!-- Template Javascript -->
+<script src="js/main.js"></script>
+
+</body>
+</html>

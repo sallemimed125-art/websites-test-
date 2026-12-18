@@ -1,0 +1,1052 @@
+
+/*** Brand palette - single source of truth ***
+   Replaces the previous mix of #44D2F6, #00b4d8 and #0b192c/#1e3e62. */
+:root {
+    --klaman-primary:   #00b4d8;
+    --klaman-primary-d: #0092b0;
+    --klaman-navy:      #0b192c;
+    --klaman-navy-2:    #16293f;
+    --klaman-accent:    #44d2f6;
+    --klaman-ink:       #0f172a;
+    --klaman-body:      #334155;
+    --klaman-muted:     #64748b;
+    --klaman-line:      #e2e8f0;
+    --klaman-surface:   #f8fafc;
+
+    /* rgb triplets for translucent use */
+    --klaman-accent-rgb: 68, 210, 246;
+    --klaman-primary-rgb: 0, 180, 216;
+    --klaman-navy-rgb:    11, 25, 44;
+
+    /* Re-point Bootstrap's primary at the KLAMAN brand colour. style.css is
+       loaded after bootstrap.min.css, so this overrides cleanly without
+       touching the vendored file. */
+    --bs-primary: #00b4d8;
+    --bs-link-color: #00b4d8;
+    --bs-link-hover-color: #0092b0;
+}
+
+/*** Spinner Start ***/
+/*** Spinner ***/
+#spinner {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease-out, visibility 0s linear .2s;
+    z-index: 99999;
+}
+
+#spinner.show {
+    transition: opacity .2s ease-out, visibility 0s linear 0s;
+    visibility: visible;
+    opacity: 1;
+}
+/*** Spinner End ***/
+
+.back-to-top {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    display: flex;
+    width: 45px;
+    height: 45px;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+    z-index: 99;
+}
+
+/*** Button Start ***/
+.btn {
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn-square {
+    width: 32px;
+    height: 32px;
+}
+
+.btn-sm-square {
+    width: 34px;
+    height: 34px;
+}
+
+.btn-md-square {
+    width: 44px;
+    height: 44px;
+}
+
+.btn-lg-square {
+    width: 56px;
+    height: 56px;
+}
+
+.btn-xl-square {
+    width: 66px;
+    height: 66px;
+}
+
+.btn-square,
+.btn-sm-square,
+.btn-md-square,
+.btn-lg-square,
+.btn-xl-square {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: normal;
+    border-radius: 50%;
+}
+
+.btn.btn-primary {
+    background: var(--bs-primary) !important;
+    color: var(--bs-white) !important;
+    font-family: 'Roboto', sans-serif;
+    border: none;
+    font-weight: 400;
+    transition: 0.2s;
+}
+
+.btn.btn-primary:hover {
+    background: var(--bs-dark) !important;
+    color: var(--bs-light) !important;
+}
+
+.btn.btn-dark {
+    background: var(--bs-dark) !important;
+    color: var(--bs-white) !important;
+    font-family: 'Roboto', sans-serif;
+    border: none;
+    font-weight: 400;
+    transition: 0.2s;
+}
+
+.btn.btn-dark:hover {
+    background: var(--bs-white) !important;
+    color: var(--bs-dark) !important;
+}
+
+.btn.btn-light {
+    background: var(--bs-primary) !important;
+    color: var(--bs-white) !important;
+    font-family: 'Roboto', sans-serif;
+    border: none;
+    font-weight: 400;
+    transition: 0.2s;
+}
+
+.btn.btn-light:hover {
+    background: var(--bs-white) !important;
+    color: var(--bs-dark) !important;
+}
+/*** Topbar Start ***/
+.topbar {
+    padding: 2px 10px 2px 20px;
+    background: var(--bs-dark) !important;
+}
+
+@media (max-width: 768px) {
+    .topbar {
+        display: none;    
+    }
+}
+/*** Topbar End ***/
+
+/*** Navbar ***/
+.sticky-top,
+.sticky-top .container {
+    transition: 0.2s !important;
+}
+
+.navbar .navbar-nav .nav-item.nav-link,
+.navbar .navbar-nav .nav-link {
+    color: var(--bs-dark) !important;
+}
+
+.navbar .navbar-nav .nav-item {
+    position: relative;
+    margin: 0 5px !important;
+}
+
+.navbar .navbar-nav .nav-item::before,
+.navbar .navbar-nav .nav-item::after {
+    position: absolute;
+    content: "";
+    width: 0;
+    height: 0;
+    border: 0px solid var(--bs-primary);
+    transition: 0.2s;
+}
+
+.navbar .navbar-nav .nav-item::before {
+    top: 0;
+    left: 0;
+}
+.navbar .navbar-nav .nav-item::after {
+    bottom: 0;
+    right: 0;
+}
+
+.navbar .navbar-nav .nav-item:hover::after,
+.navbar .navbar-nav .nav-item:hover::before,
+.navbar .navbar-nav .nav-item.active::after,
+.navbar .navbar-nav .nav-item.active::before {
+    width: 100%;
+    border-width: 1px;
+}
+
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link.active,
+.sticky-top .navbar .navbar-nav .nav-link:hover,
+.sticky-top .navbar .navbar-nav .nav-link.active {
+    color: var(--bs-primary) !important;
+}
+
+.navbar .dropdown-toggle::after {
+    border: none;
+    content: "\f107" !important;
+    font-family: "Font Awesome 5 Free";
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+@media (min-width: 1200px) {
+    .navbar .nav-item .dropdown-menu {
+        display: block;
+        visibility: hidden;
+        top: 100%;
+        transform: rotateX(-75deg);
+        transform-origin: 0% 0%;
+        border: 0;
+        border-radius: 10px;
+        margin-top: 20px !important;
+        transition: .2s;
+        opacity: 0;
+        z-index: 9;
+    }
+}
+
+@media (max-width: 1200px) {
+    .navbar .nav-item .dropdown-menu {
+        margin-top: 15px !important;
+        transition: 0.2s;
+    }
+}
+
+@media (max-width: 991px) {
+    .navbar .navbar-nav .nav-item.nav-link {
+        margin: 15px 0 !important;
+    }
+
+}
+
+.dropdown .dropdown-menu a:hover {
+    background: var(--bs-primary) !important;
+    color: var(--bs-white);
+}
+
+.navbar .nav-item:hover .dropdown-menu {
+    transform: rotateX(0deg);
+    visibility: visible;
+    background: var(--bs-light) !important;
+    margin-top: 20px !important;
+    transition: .2s;
+    opacity: 1;
+}
+
+.navbar .navbar-toggler {
+    padding: 8px 15px;
+    color: var(--bs-dark);
+    background: var(--bs-primary);
+}
+
+#searchModal .modal-content {
+    background: rgba(250, 250, 250, .6);
+}
+/*** Navbar End ***/
+
+/*** Carousel Header Start ***/
+.header-carousel .header-carousel-item {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.owl-prev,
+.owl-next {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 20px 20px;
+    border-radius: 40px;
+    background: var(--bs-primary);
+    color: var(--bs-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.owl-prev {
+    left: 30px;
+}
+
+.owl-next {
+    right: 30px;
+}
+
+.owl-prev:hover,
+.owl-next:hover {
+    background: var(--bs-dark) !important;
+    color: var(--bs-white) !important;
+}
+
+.header-carousel .header-carousel-item-img-1,
+.header-carousel .header-carousel-item-img-2,
+.header-carousel .header-carousel-item-img-3 {
+    position: relative;
+    overflow: hidden;
+}
+
+.header-carousel .header-carousel-item-img-1::before,
+.header-carousel .header-carousel-item-img-2::before,
+.header-carousel .header-carousel-item-img-3::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    top: -300px;
+    right: -300px;
+    border-radius: 300px;
+    border: 100px solid rgba(var(--klaman-accent-rgb), 0.2);
+    animation: RotateMoveCircle 10s linear infinite;
+    background: transparent;
+    z-index: 2 !important;
+}
+
+@keyframes RotateMoveCircle {
+    0% {top: -400px;}
+    50%   {right: -200px;}
+    75%   {top: -200px;}
+    100%  {top: -400px;}
+}
+
+.header-carousel .header-carousel-item-img-1::after,
+.header-carousel .header-carousel-item-img-2::after,
+.header-carousel .header-carousel-item-img-3::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 1200px;
+    top: -150px;
+    left: 70px;
+    transform: rotate(-30deg);
+    background: rgba(var(--klaman-accent-rgb), 0.2);
+    animation: RotateMoveRight 5s linear infinite;
+    z-index: 2 !important;
+}
+
+@keyframes RotateMoveRight {
+    0%   {left: 0px;}
+    50%   {left: 70px;}
+    100%  {left: 0px;}
+}
+
+.header-carousel .header-carousel-item::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 1200px;
+    top: -150px;
+    left: -265px;
+    transform: rotate(-30deg);
+    background: var(--bs-dark);
+    animation: RotateMoveLeft 5s linear infinite;
+    opacity: 0.7;
+    z-index: 2 !important;
+}
+
+@keyframes RotateMoveLeft {
+    0%   {left: -240px;}
+    50%   {left: -300px;}
+    100%  {left: -240px;}
+}
+
+.header-carousel .header-carousel-item::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2 !important;
+}
+
+.header-carousel .header-carousel-item .carousel-caption {
+    position: absolute;
+    width: 80%;
+    height: 100%;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 9;
+}
+
+@media (max-width: 992px) {
+    .header-carousel .header-carousel-item .carousel-caption {
+        width: 100% !important;
+        margin-left: 0 !important;
+        padding: 0 10px;
+    }
+    .header-carousel-item img {
+        height: 700px;
+        object-fit: cover;
+    }
+
+    .owl-prev,
+    .owl-next {
+        top: 40px !important;
+    }
+
+    .owl-prev {
+        left: 65%;
+    }
+}
+/*** Header Carousel End ***/
+
+/*** Single Page Hero Header Start ***/
+.bg-breadcrumb {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url(../img/More.jpg);
+    background-position: center 22%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 460px;
+    padding: 120px 0 120px 0;
+}
+
+@media (max-width: 991px) {
+    .bg-breadcrumb {
+        min-height: 300px;
+        padding: 80px 0 80px 0;
+    }
+}
+
+.bg-breadcrumb .breadcrumb-item a {
+    color: var(--bs-white) !important;
+}
+
+/*** Single Page Hero Header End ***/
+
+
+/*** About Start ***/
+.about .text {
+    position: relative;
+}
+
+.about .text::after {
+    content: "";
+    width: 4px;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--bs-primary);
+}
+/*** About End ***/
+
+/*** Service Start ***/
+/* The cards used to do four things at once on hover: the photo zoomed 20%,
+   a cyan block wiped across the photo, a near-black block wiped across the
+   text and forced it white, and inline JS repainted the button. All four are
+   gone. What is left is a small photo nudge, a soft shadow lift, and a simple
+   button colour change. */
+.service .service-item {
+    box-shadow: 0 1px 2px rgba(10, 25, 47, 0.05), 0 6px 18px rgba(10, 25, 47, 0.07);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.service .service-item:hover {
+    box-shadow: 0 2px 4px rgba(10, 25, 47, 0.06), 0 14px 32px rgba(10, 25, 47, 0.11);
+    transform: translateY(-3px);
+}
+
+.service .service-item .service-img {
+    position: relative;
+    overflow: hidden;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.service .service-item .service-img img {
+    transition: transform 0.45s ease;
+}
+
+.service .service-item:hover .service-img img {
+    transform: scale(1.04);
+}
+
+.service .service-item .service-content {
+    position: relative;
+}
+
+.service .service-item .service-content .service-content-inner {
+    transition: color 0.2s ease;
+}
+
+.service .service-item:hover .service-content .service-content-inner a.h4 {
+    color: var(--bs-primary) !important;
+}
+
+/* Replaces the inline onmouseover/onmouseout that each card used to carry. */
+.service-cta {
+    background-color: #3bc5e8 !important;
+    border-color: #3bc5e8 !important;
+    color: #ffffff !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+}
+
+.service-cta:hover,
+.service-cta:focus-visible {
+    background-color: #ffffff !important;
+    border-color: #3bc5e8 !important;
+    color: #0a192f !important;
+}
+
+/* The lift is decoration, so it is dropped for people who ask for calm. */
+@media (prefers-reduced-motion: reduce) {
+    .service .service-item:hover {
+        transform: none;
+    }
+    .service .service-item:hover .service-img img {
+        transform: none;
+    }
+}
+
+/* The two cards inside the "More Solutions" panel cannot use WOW.js the way
+   the four above do: WOW measures each element once on init, and a Bootstrap
+   .collapse is display:none at that point, so it would judge them off-screen
+   and leave them at visibility:hidden forever. Keying a plain CSS stagger off
+   Bootstrap's own .show / .collapsing classes sidesteps that - the animation
+   starts when the panel opens, with no dependency on scroll position. */
+#moreServices .service-item {
+    opacity: 0;
+}
+
+#moreServices.collapsing .service-item,
+#moreServices.show .service-item {
+    animation: klamanFadeInUp 0.5s ease-out both;
+}
+
+#moreServices.collapsing .service-item:nth-child(2),
+#moreServices.show .service-item:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+/* Same 24px rise as animate.css's fadeInUp, so the collapsed cards match the
+   four that reveal via WOW. */
+@keyframes klamanFadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #moreServices .service-item {
+        opacity: 1;
+    }
+}
+/*** Service End ***/
+
+/*** Project Start ***/
+.project .project-carousel.owl-carousel {
+    height: 100%;
+}
+
+.project .project-carousel .project-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.project .project-carousel .project-item .project-img {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.project .project-carousel .project-item .project-img::after {
+    content: "";
+    width: 100%;
+    height: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 10px;
+    background: rgba(var(--klaman-accent-rgb), 0.4);
+    transition: 0.2s;
+}
+
+.project .project-carousel .project-item:hover .project-img::after {
+    height: 100%;
+}
+
+.project .project-carousel .project-item .project-img img {
+    transition: 0.2s;
+}
+
+.project .project-carousel .project-item:hover .project-img img {
+    transform: scale(1.2);
+}
+
+.project .project-carousel .project-item .project-content {
+    position: relative;
+    width: 75%;
+    height: 100%;
+    bottom: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 45px rgba(0, 0, 0, 0.08);
+}
+
+.project .project-carousel .project-item .project-content::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: 10px !important;
+    background: var(--bs-dark);
+    transition: 0.2s;
+}
+
+.project .project-carousel .project-item .project-content .project-content-inner {
+    position: relative;
+    z-index: 2;
+}
+
+.project .project-carousel .project-item:hover .project-content .project-content-inner p,
+.project .project-carousel .project-item:hover .project-content .project-content-inner a.h4,
+.project .project-carousel .project-item:hover .project-content .project-content-inner .project-icon i {
+    color: var(--bs-white) !important;
+    transition: 0.2s;
+}
+
+.project .project-carousel .project-item:hover .project-content .project-content-inner a.h4:hover {
+    color: var(--bs-primary) !important;
+}
+
+.project .project-carousel .project-item:hover .project-content::after {
+    height: 100%;
+}
+
+.project-carousel .owl-dots {
+    position: absolute;
+    width: 100%;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -120px;
+    transition: 0.2s;
+}
+
+.project-carousel .owl-dots .owl-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 20px;
+    margin-right: 15px;
+    background: var(--bs-dark);
+    transition: 0.2s;
+}
+
+.project-carousel .owl-dots .owl-dot.active {
+    width: 30px;
+    height: 30px;
+    border-radius: 40px;
+    border: 8px solid var(--bs-primary);
+}
+/*** Project End ***/
+
+/*** Footer Start ***/
+.footer {
+    background: var(--bs-dark);
+}
+.footer .footer-item a {
+    line-height: 35px;
+    color: var(--bs-body);
+    transition: 0.2s;
+}
+
+.footer .footer-item p {
+    line-height: 35px;
+}
+
+.footer .footer-item a:hover {
+    letter-spacing: 1px;
+    color: var(--bs-primary);
+}
+
+.footer .footer-item-post a {
+    transition: 0.2s;
+}
+
+.footer .footer-item-post a:hover {
+    color: var(--bs-primary) !important;
+}
+
+.footer .footer-item-post .footer-btn a {
+    transition: 0.2s;
+}
+
+.footer .footer-item-post .footer-btn a:hover {
+    color: var(--bs-dark);
+}
+/*** Footer End ***/
+
+/*** copyright Start ***/
+.copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--bs-dark) !important;
+}
+/*** copyright end ***/
+
+/* Accordion Custom Plus/Minus Icon Styling */
+.custom-faq-accordion .accordion-button::after {
+    content: '+';
+    background-image: none !important;
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1;
+    margin-left: auto;
+    transition: transform 0.2s ease-in-out;
+}
+.custom-faq-accordion .accordion-button:not(.collapsed)::after {
+    content: '\2212';
+    transform: none;
+}
+/* Equalize White Content Cards Alignment */
+.project-item {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.project-item .project-content {
+    min-height: 380px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.project-item .project-content-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+}
+html {
+    scroll-behavior: smooth;
+}/* Custom Styling for Legal Modals */
+.modal-content {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+/* Header Styling: Deep Dark Blue Header with Crisp White Text */
+.modal-header {
+    background: linear-gradient(135deg, var(--klaman-navy), var(--klaman-navy-2)); /* Rich dark blue gradient */
+    color: #ffffff !important;
+    border-bottom: 3px solid var(--klaman-primary); /* Bright cyan accent line */
+    padding: 1.25rem 1.5rem;
+}
+
+.modal-header .modal-title {
+    color: #ffffff !important; /* Force title to be bright white */
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 0.5px;
+}
+
+/* Custom White Close Button */
+.modal-header .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+    opacity: 0.8;
+}
+
+.modal-header .btn-close:hover {
+    opacity: 1;
+}
+
+/* Body Content Styling */
+.modal-body {
+    background-color: var(--klaman-surface);
+    padding: 2rem 1.75rem;
+    color: var(--klaman-body);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Headings Inside Modal Body */
+.modal-body h6 {
+    color: var(--klaman-ink);
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    padding-left: 10px;
+    border-left: 4px solid var(--klaman-primary); /* Cyan accent badge */
+}
+
+/* Custom Scrollbar for a modern look */
+.modal-dialog-scrollable .modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-dialog-scrollable .modal-body::-webkit-scrollbar-track {
+    background: var(--klaman-surface);
+}
+
+.modal-dialog-scrollable .modal-body::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.modal-dialog-scrollable .modal-body::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Footer & Button */
+.modal-footer {
+    background-color: var(--klaman-surface);
+    border-top: 1px solid var(--klaman-line);
+    padding: 1rem 1.5rem;
+}
+
+.modal-footer .btn-secondary {
+    background-color: var(--klaman-navy);
+    color: #ffffff;
+    border: none;
+    font-weight: 600;
+    padding: 0.6rem 1.8rem;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(var(--klaman-navy-rgb), 0.2);
+}
+
+.modal-footer .btn-secondary:hover {
+    background-color: var(--klaman-primary);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(var(--klaman-primary-rgb), 0.4);
+}
+/* Force identical heights for all header carousel images */
+.header-carousel .header-carousel-item img {
+    height: 700px; /* Adjust this value to your preferred slider height */
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Hide hover tooltip popups on translated text */
+#goog-gt-tt, 
+.goog-te-balloon-frame {
+    display: none !important;
+}
+
+.goog-text-highlight {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+/* German is the default, including when the inline bootstrap script does not
+   run - the server already sends <html lang="de">, so the no-JS fallback has to
+   agree with it instead of showing English under a German lang attribute. */
+html.lang-en .lang-de {
+    display: none !important;
+}
+
+html:not(.lang-en) .lang-en {
+    display: none !important;
+}
+/* 1. Force equal height for card columns and containers */
+.service-item, 
+.card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* 2. Standardize image container height so all top photos are identical */
+.service-item img,
+.card-img-top {
+    height: 180px; /* Adjust height if needed */
+    object-fit: cover;
+    width: 100%;
+}
+
+/* 3. Handle long German words cleanly without overflow & adjust title height */
+.service-item h4,
+.service-item h5,
+.card-title {
+    hyphens: auto;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    min-height: 4.5rem; /* Increased height so 3-line titles align with 2-line titles */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 4. Ensure card body stretches evenly */
+.service-item .card-body,
+.service-item-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* Contact form feedback */
+.form-floating .invalid-feedback {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: .15rem;
+    font-size: .8rem;
+    color: #dc3545;
+}
+
+.form-floating .form-control.is-invalid ~ .invalid-feedback {
+    display: block;
+}
+
+[data-contact-alert] {
+    border: 0;
+    border-left: 4px solid currentColor;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+    font-size: .95rem;
+}
+
+[data-contact-alert].alert-success {
+    background: #e7f7f0;
+    color: #14663f;
+}
+
+[data-contact-alert].alert-danger {
+    background: #fdecec;
+    color: #9b1c1c;
+}
+
+[data-contact-alert].alert-warning {
+    background: #fff6e5;
+    color: #8a5a00;
+}
+
+[data-contact-alert] .btn-close {
+    filter: none;
+    opacity: .5;
+}
+
+button[type="submit"]:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+/*** Language switcher ***/
+.lang-switcher {
+    gap: .4rem;
+}
+
+.lang-btn {
+    border: 0;
+    background: none;
+    padding: 2px 4px;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    line-height: 1.2;
+    color: var(--klaman-muted);
+    cursor: pointer;
+    transition: color .2s ease;
+}
+
+.lang-btn:hover {
+    color: var(--klaman-primary);
+}
+
+/* The active language is solid, the other is muted. Driven by the class on <html>. */
+html.lang-de .lang-btn[data-set-lang="de"],
+html.lang-en .lang-btn[data-set-lang="en"] {
+    color: var(--klaman-navy);
+}
+
+.lang-btn:focus-visible {
+    outline: 2px solid var(--klaman-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.lang-divider {
+    width: 1px;
+    height: 14px;
+    background: var(--klaman-line);
+}
+
+/* Honour the OS "reduce motion" setting. Visitors who ask for less movement
+   get no carousel transitions and no scroll reveals, and the content is
+   forced visible so nothing is left stuck at opacity 0. */
+@media (prefers-reduced-motion: reduce) {
+
+    .owl-stage,
+    .owl-carousel .owl-item {
+        transition: none !important;
+    }
+
+    /* WOW.js hides reveals until it triggers them; make them plain and visible. */
+    .wow,
+    [class*="fadeIn"],
+    [class*="fadeOut"],
+    [class*="zoomIn"],
+    [class*="slideIn"] {
+        animation: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+    }
+
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
+
+

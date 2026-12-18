@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="de">
+
+    <head>
+        <meta charset="utf-8">
+        <script>
+        /* Always start a fresh page load at the top.
+           Browsers restore the previous scroll offset on reload, which leaves
+           a visitor halfway down the page after a refresh. Setting
+           scrollRestoration to manual has to happen here, in the head and
+           before the body renders - doing it at the end of the document shows
+           the old position for a frame first.
+
+           Two deliberate exceptions:
+             - back/forward navigation keeps the browser's own restoration,
+               because landing at the top of a page you just came back from is
+               worse than the problem being solved here.
+             - a URL with a hash is left alone, so in-page links from the
+               navbar (#Solutions, #faq, #contact) still land on their target.
+
+           style.css sets html { scroll-behavior: smooth }, so the inline
+           override is what keeps this from animating on load. */
+        (function () {
+            "use strict";
+
+            var nav = null;
+            if (window.performance && performance.getEntriesByType) {
+                nav = performance.getEntriesByType('navigation')[0];
+            }
+            var type = nav && nav.type ? nav.type : 'navigate';
+
+            if (type === 'back_forward' || window.location.hash) { return; }
+
+            if ('scrollRestoration' in window.history) {
+                window.history.scrollRestoration = 'manual';
+            }
+
+            var root = document.documentElement;
+            root.style.scrollBehavior = 'auto';
+            window.scrollTo(0, 0);
+            root.style.removeProperty('scroll-behavior');
+        })();
+        </script>
+        <title>AGB | KLAMAN GmbH</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+        <meta name="description" content="Allgemeine Geschäftsbedingungen der KLAMAN GmbH.">
+        <meta name="keywords" content="IT Systemhaus Frankfurt, Managed Services, IT Beratung, Cloud, Cybersecurity, Netzwerk, AV Technik, KLAMAN">
+        <meta name="author" content="KLAMAN">
+        <meta name="robots" content="index, follow, max-image-preview:large">
+        <link rel="canonical" href="https://klaman.de/agb.html">
+
+        <!-- Open Graph / social sharing -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="KLAMAN">
+        <meta property="og:locale" content="de_DE">
+        <meta property="og:locale:alternate" content="en_US">
+        <meta property="og:title" content="AGB | KLAMAN GmbH">
+        <meta property="og:description" content="Allgemeine Geschäftsbedingungen der KLAMAN GmbH.">
+        <meta property="og:url" content="https://klaman.de/agb.html">
+        <meta property="og:image" content="https://klaman.de/img/hero.jpg">
+        <meta property="og:image:width" content="1920">
+        <meta property="og:image:height" content="1280">
+        <meta name="twitter:image" content="https://klaman.de/img/hero.jpg">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="theme-color" content="#00b4d8">
+
+        <!-- Favicons -->
+        <link rel="icon" href="img/favicon.webp" type="image/webp">
+        <link rel="apple-touch-icon" href="img/logo-dark.png">
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"> 
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+
+        <script>
+        // Single source of truth for the language. The class lives on <html> and
+        // is applied before the body renders, so there is no flash of the wrong
+        // language. German is the default for a Frankfurt-based company.
+        (function () {
+            // Key is versioned: the previous key may still hold an 'en' from an
+            // earlier visit, and German should win on a direct visit. Bumping it
+            // invalidates that stored choice once; switching to English still
+            // persists from here on.
+            var KEY = 'site_lang_v2';
+            var stored;
+            try { stored = localStorage.getItem(KEY); } catch (e) { stored = null; }
+
+            var lang = (stored === 'en') ? 'en' : 'de';
+            document.documentElement.classList.add('lang-' + lang);
+            document.documentElement.lang = lang;
+
+            window.currentLang = lang;
+            window.setLanguage = function (next) {
+                next = (next === 'en') ? 'en' : 'de';
+                document.documentElement.classList.remove('lang-de', 'lang-en');
+                document.documentElement.classList.add('lang-' + next);
+                document.documentElement.lang = next;
+                window.currentLang = next;
+                try { localStorage.setItem(KEY, next); } catch (e) {}
+                document.dispatchEvent(new CustomEvent('languagechange', { detail: { lang: next } }));
+            };
+
+            // Wire the buttons here rather than in main.js: main.js starts with
+            // })(jQuery) and dies outright if the jQuery CDN is slow or blocked,
+            // which used to leave the switcher dead with no error visible.
+            document.addEventListener('DOMContentLoaded', function () {
+                var buttons = document.querySelectorAll('[data-set-lang]');
+                for (var i = 0; i < buttons.length; i++) {
+                    buttons[i].addEventListener('click', function (event) {
+                        event.preventDefault();
+                        window.setLanguage(this.getAttribute('data-set-lang'));
+                    });
+                }
+            });
+        })();
+        </script>
+    </head>
+
+    <body>
+
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+
+        <!-- Topbar Start -->
+        <div class="container-fluid topbar px-0 d-none d-lg-block">
+            <div class="container px-0">
+                <div class="row gx-0 align-items-center" style="height: 45px;">
+                    <div class="col-lg-8 text-center text-lg-start mb-lg-0">
+                        <div class="d-flex flex-wrap">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Ferdinand-Porsche-Stra%C3%9Fe+13+60386+Frankfurt+am+Main" target="_blank" rel="noopener noreferrer" class="text-muted me-4"><i class="fas fa-map-marker-alt text-primary me-2"></i>Ferdinand-Porsche-Straße 13 60386 Frankfurt am Main</a>
+                            <a href="tel:+496934866680" class="text-muted me-4"><i class="fas fa-phone-alt text-primary me-2"></i>+49 69 348666 80</a>
+                            <a href="mailto:Sales-Delivery@klaman.de" class="text-muted me-0"><i class="fas fa-envelope text-primary me-2"></i>Sales-Delivery@klaman.de</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 text-center text-lg-end">
+                      <div class="d-flex align-items-center justify-content-end">
+                          <a href="https://www.linkedin.com/company/klamangmbh/posts/?feedView=all" target="_blank" class="btn btn-primary btn-square rounded-circle nav-fill me-3"><i class="fab fa-linkedin-in text-white"></i></a>
+                          <a href="https://www.xing.com/pages/klaman-ug" target="_blank" class="btn btn-primary btn-square rounded-circle nav-fill me-0"><i class="fab fa-xing text-white"></i></a>
+                      </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Topbar End -->
+
+
+        <!-- Navbar & Hero Start -->
+        <div class="container-fluid sticky-top px-0">
+            <div class="position-absolute bg-dark" style="left: 0; top: 0; width: 100%; height: 100%;">
+            </div>
+            <div class="container px-0">
+                <nav class="navbar navbar-expand-lg navbar-dark bg-white py-3 px-4">
+                    <a href="index.html" class="navbar-brand p-0">
+                      <img src="img/logo-dark.png" alt="KLAMAN" style="max-height: 50px;" width="160" height="50">
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                        <span class="fa fa-bars"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarCollapse">
+    <div class="navbar-nav ms-auto py-0">
+        <a href="index.html#home" class="nav-item nav-link">
+            <span class="lang-en">Home</span>
+            <span class="lang-de">Startseite</span>
+        </a>
+        <a href="index.html#about" class="nav-item nav-link">
+            <span class="lang-en">About</span>
+            <span class="lang-de">Über uns</span>
+        </a>
+        <a href="index.html#Solutions" class="nav-item nav-link">
+            <span class="lang-en">Solutions</span>
+            <span class="lang-de">Lösungen</span>
+        </a>
+        <a href="index.html#Services" class="nav-item nav-link">
+            <span class="lang-en">Services</span>
+            <span class="lang-de">Leistungen</span>
+        </a>
+
+        <a href="index.html#contact" class="nav-item nav-link">
+            <span class="lang-en">Contact</span>
+            <span class="lang-de">Kontakt</span>
+        </a>
+    </div>
+</div>
+                         <!-- Language Switcher -->
+<div class="d-flex align-items-center ms-lg-3 me-lg-2 lang-switcher" role="group" aria-label="Sprache wählen / Language">
+    <button type="button" class="lang-btn" data-set-lang="de" aria-label="Auf Deutsch wechseln">
+        <span class="lang-de">DE</span>
+        <span class="lang-en">DE</span>
+    </button>
+    <span class="lang-divider" aria-hidden="true"></span>
+    <button type="button" class="lang-btn" data-set-lang="en" aria-label="Switch to English">
+        <span class="lang-en">EN</span>
+        <span class="lang-de">EN</span>
+    </button>
+</div>
+                        <div class="d-flex align-items-center flex-nowrap pt-xl-0">
+    <a href="https://outlook.office.com/book/KlamanGmbH@klaman.de/" target="_blank" rel="noopener noreferrer" class="btn btn-primary rounded-pill py-2 px-4 ms-lg-4">
+        <span class="lang-en">Book an Appointment</span>
+        <span class="lang-de">Termin buchen</span>
+    </a>
+</div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        
+<!-- Page Header Start -->
+<div class="container-fluid bg-breadcrumb"></div>
+<!-- Page Header End -->
+
+<!-- Page Body Start -->
+<div class="container py-5">
+    <div class="mb-5">
+    <h1 class="display-6 fw-bold mb-4">
+        <span class="lang-en">General Terms and Conditions (AGB)</span>
+        <span class="lang-de">Allgemeine Geschäftsbedingungen (AGB)</span>
+    </h1>
+    
+    <p><strong>Rechtliche Bedingungen<br>
+    KLAMAN GmbH · Stand: 16. September 2026</strong></p>
+    
+    <p><em>ausschließlich für den unternehmerischen Geschäftsverkehr</em></p>
+
+    <h4 class="fw-bold mt-4 mb-3">1 Geltungsbereich</h4>
+    <p>Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge, Lieferungen und sonstigen Leistungen der KLAMAN GmbH, Ferdinand-Porsche-Straße 13, 60386 Frankfurt am Main (nachfolgend „KLAMAN") gegenüber ihren Auftraggebern (nachfolgend „Auftraggeber"). Sie gelten auch für künftige Geschäftsbeziehungen, ohne dass nochmals gesondert auf sie hingewiesen werden muss.</p>
+    <p>Diese AGB gelten ausschließlich gegenüber Unternehmern im Sinne des § 14 BGB, juristischen Personen des öffentlichen Rechts und öffentlich-rechtlichen Sondervermögen.</p>
+    <p>Abweichende, entgegenstehende oder ergänzende Bedingungen des Auftraggebers gelten nur, wenn KLAMAN ihrer Geltung ausdrücklich zugestimmt hat. Dieses Zustimmungserfordernis gilt auch dann, wenn KLAMAN in Kenntnis der Bedingungen des Auftraggebers eine Lieferung oder Leistung vorbehaltlos ausführt.</p>
+    <p>Individuelle Vereinbarungen und Angaben in der Auftragsbestätigung haben Vorrang vor diesen AGB. Rechtserhebliche Erklärungen und Anzeigen des Auftraggebers nach Vertragsschluss, insbesondere Fristsetzungen, Mängelanzeigen, Rücktritts- oder Minderungserklärungen, bedürfen zu Beweiszwecken der Textform, zum Beispiel per E-Mail.</p>
+
+    <h4 class="fw-bold mt-4 mb-3">2 Angebot, Vertragsschluss und Leistungsumfang</h4>
+    <p>Angebote von KLAMAN sind freibleibend und unverbindlich, sofern sie nicht ausdrücklich als verbindlich bezeichnet sind oder eine bestimmte Annahmefrist enthalten.</p>
+    <p>Eine Bestellung oder ein Auftrag des Auftraggebers gilt als verbindliches Vertragsangebot. KLAMAN kann dieses Angebot innerhalb von 14 Kalendertagen nach Zugang durch Auftragsbestätigung in Textform oder durch Ausführung der Lieferung oder Leistung annehmen. Eine bloße Eingangsbestätigung stellt noch keine Annahme dar.</p>
+    <p>Für Art und Umfang der Leistung sind die Auftragsbestätigung und die darin in Bezug genommenen Unterlagen maßgeblich. Angaben in Prospekten, Katalogen, Abbildungen, Zeichnungen sowie Maß-, Gewichts- oder Leistungsangaben sind nur verbindlich, wenn sie ausdrücklich als verbindlich vereinbart wurden.</p>
+    <p>KLAMAN behält sich handelsübliche oder technisch notwendige Abweichungen sowie Änderungen aufgrund zwingender rechtlicher Vorgaben oder technischer Weiterentwicklungen vor, soweit sie die vereinbarte Verwendung nicht wesentlich beeinträchtigen und dem Auftraggeber zumutbar sind.</p>
+    <p>An Angeboten, Zeichnungen, Kalkulationen und sonstigen Unterlagen behält sich KLAMAN sämtliche Eigentums- und Urheberrechte vor. Sie dürfen Dritten nur mit vorheriger Zustimmung von KLAMAN zugänglich gemacht werden.</p>
+    <p>Teillieferungen und Teilleistungen sind zulässig, soweit der gelieferte Teil für den Auftraggeber im Rahmen des vertraglichen Bestimmungszwecks verwendbar ist, die Lieferung der restlichen Leistung sichergestellt bleibt und dem Auftraggeber hierdurch kein erheblicher zusätzlicher Aufwand oder Mehrkosten entstehen, es sei denn, KLAMAN erklärt sich zu deren Übernahme bereit.</p>
+
+    <h4 class="fw-bold mt-4 mb-3">3 Preise und Zahlungsbedingungen</h4>
+    <p>Sofern nichts anderes vereinbart ist, verstehen sich Preise ab Geschäftssitz von KLAMAN zuzüglich der jeweils geltenden gesetzlichen Umsatzsteuer sowie der Kosten für Verpackung, Versand, Transportversicherung, Montage und sonstige Nebenleistungen. Mehr- und Sonderleistungen werden gesondert berechnet.</p>
+    <p>Rechnungen sind mit Erbringung der Leistung beziehungsweise, soweit eine Abnahme erforderlich ist, mit Abnahme fällig und innerhalb der auf der Rechnung ausgewiesenen Zahlungsfrist ohne Abzug zu zahlen. Maßgeblich ist der Zahlungseingang bei KLAMAN.</p>
+    <p>Bei Zahlungsverzug gelten die gesetzlichen Vorschriften. Verzugszinsen betragen bei Entgeltforderungen neun Prozentpunkte über dem jeweiligen Basiszinssatz. KLAMAN kann außerdem die gesetzliche Verzugspauschale von 40 Euro sowie einen weitergehenden Verzugsschaden geltend machen; die Pauschale wird auf einen geschuldeten Ersatz von Rechtsverfolgungskosten angerechnet.</p>
+    <p>Wird nach Vertragsschluss erkennbar, dass der Zahlungsanspruch von KLAMAN durch mangelnde Leistungsfähigkeit des Auftraggebers gefährdet ist, kann KLAMAN noch ausstehende Leistungen nach Maßgabe des § 321 BGB verweigern und eine angemessene Frist setzen, innerhalb derer der Auftraggeber Zug um Zug gegen Leistung zu zahlen oder Sicherheit zu leisten hat. Nach fruchtlosem Ablauf der Frist kann KLAMAN vom Vertrag zurücktreten. Weitergehende gesetzliche Rechte bleiben unberührt.</p>
+
+    <h4 class="fw-bold mt-4 mb-3">4 Liefer- und Leistungszeit; höhere Gewalt</h4>
+    <p>Liefer- und Leistungsfristen sind nur verbindlich, wenn sie ausdrücklich als verbindlich vereinbart wurden. Nachträgliche Änderungen oder Ergänzungen des Leistungsumfangs verlängern die Fristen angemessen, sofern nichts anderes vereinbart wird.</p>
+    <p>KLAMAN haftet nicht für eine Unmöglichkeit oder Verzögerung, soweit sie auf höherer Gewalt oder sonstigen bei Vertragsschluss nicht vorhersehbaren, von KLAMAN nicht zu vertretenden Ereignissen beruht, insbesondere Betriebsstörungen, rechtmäßigen Arbeitskampfmaßnahmen, behördlichen Maßnahmen, Energie- oder Rohstoffmangel, Epidemien, Pandemien, Cyberangriffen auf trotz angemessener Schutzmaßnahmen gesicherte Systeme oder nicht rechtzeitiger Selbstbelieferung trotz ordnungsgemäßem und rechtzeitigem Deckungsgeschäft. KLAMAN informiert den Auftraggeber unverzüglich über Beginn und voraussichtliche Dauer der Behinderung.</p>
+    <p>Die Leistungsfristen verlängern sich um die Dauer der Behinderung zuzüglich einer angemessenen Anlaufzeit. Ist die Leistung dauerhaft unmöglich oder dauert die Behinderung länger als sechs Monate, kann jede Partei hinsichtlich des noch nicht erfüllten Teils vom Vertrag zurücktreten. Bereits erbrachte Leistungen sind zu vergüten. Gesetzliche Rücktrittsrechte wegen einer im Einzelfall unzumutbaren Verzögerung bleiben unberührt.</p>
+    <p>Gerät KLAMAN in Verzug oder wird eine Leistung unmöglich, richtet sich die Haftung nach Ziffer 11 dieser AGB.</p>
+
+    <h4 class="fw-bold mt-4 mb-3">5 Erfüllungsort, Versand, Gefahrübergang und Annahmeverzug</h4>
+    <p>Erfüllungsort für Lieferungen und Leistungen ist der Geschäftssitz von KLAMAN, sofern nichts anderes vereinbart ist.</p>
+    <p>Bei Versendungskäufen geht die Gefahr mit Übergabe der Ware an den Spediteur, Frachtführer oder sonst zur Ausführung der Versendung bestimmten Dritten auf den Auftraggeber über. Dies gilt auch bei Teillieferungen und wenn KLAMAN weitere Leistungen, insbesondere Versand oder Installation, übernommen hat. Soweit eine Abnahme vereinbart ist, ist diese für den Gefahrübergang maßgeblich.</p>
+    <p>Verzögert sich Versand oder Übergabe aus vom Auftraggeber zu vertretenden Gründen, geht die Gefahr mit Anzeige der Versandbereitschaft auf den Auftraggeber über. Auf Wunsch und Kosten des Auftraggebers versichert KLAMAN die Sendung gegen übliche Transportrisiken.</p>
+    <p>Kommt der Auftraggeber in Annahmeverzug, kann KLAMAN Ersatz der hieraus entstehenden Mehraufwendungen verlangen. Bei Lagerung durch KLAMAN werden 0,5 % des Nettoauftragswerts der eingelagerten Gegenstände je angefangenem Monat berechnet, höchstens jedoch insgesamt 5 %. Beiden Parteien bleibt der Nachweis höherer, niedrigerer oder überhaupt nicht entstandener Lagerkosten vorbehalten.</p>
+    <p>Nach erfolglosem Ablauf einer angemessenen Nachfrist stehen KLAMAN die gesetzlichen Rechte zu. Eine anderweitige Verwertung oder Verfügung über den Liefergegenstand erfolgt nur unter Beachtung der gesetzlichen Voraussetzungen. Weitergehende gesetzliche Ansprüche bleiben unberührt.</p>
+
+    <h4 class="fw-bold mt-4 mb-3">6 Abnahme bei Werkleistungen</h4>
+    <p>Soweit eine Abnahme geschuldet ist, ist der Auftraggeber nach Fertigstellung zur Abnahme verpflichtet, sofern die Leistung vertragsgemäß erbracht wurde. Wegen unwesentlicher Mängel darf die Abnahme nicht verweigert werden.</p>
+    <p>Eine Leistung gilt auch als abgenommen, wenn KLAMAN dem Auftraggeber nach Fertigstellung eine angemessene Frist zur Abnahme gesetzt hat und der Auftraggeber die Abnahme nicht innerhalb dieser Frist unter Angabe mindestens eines Mangels verweigert hat.</p>
+    <p>Die gesetzlichen Regelungen zur Abnahme und zu den Folgen einer Abnahme in Kenntnis eines Mangels bleiben im Übrigen unberührt.</p>
+
+    <h4 class="fw-bold mt-4 mb-3">7 Montage und Installation</h4>
+    <p>Der Auftraggeber stellt auf eigene Kosten die für eine ordnungsgemäße und sichere Ausführung erforderlichen Voraussetzungen bereit. Hierzu gehören insbesondere ungehinderte Zugänge, erforderliche Genehmigungen, geeignete Park- und Arbeitsmöglichkeiten, Stromanschlüsse, Kommunikationsschnittstellen und ein verantwortlicher Ansprechpartner.</p>
+    <p>Der Auftraggeber schützt bereits erbrachte Leistungen, Teilleistungen und bei ihm gelagertes Material vor Beschädigung und Verlust, soweit die Gefahr bereits auf ihn übergegangen ist oder er die Verwahrung übernommen hat.</p>
+    <p>Verzögerungen und Mehraufwendungen, die durch nicht oder nicht rechtzeitig erfüllte Mitwirkungspflichten des Auftraggebers entstehen, gehen nach den gesetzlichen Vorschriften zulasten des Auftraggebers.</p>
+
+    <h4 class="fw-bold mt-4 mb-3">8 Aufrechnung, Zurückbehaltung und Abtretung</h4>
+    <p>Der Auftraggeber darf nur mit rechtskräftig festgestellten, unbestrittenen oder entscheidungsreifen Gegenforderungen aufrechnen. Zur Aufrechnung mit Ansprüchen, die aus demselben Vertragsverhältnis stammen, ist er stets berechtigt.</p>
+    <p>Ein Zurückbehaltungsrecht darf der Auftraggeber nur wegen Gegenansprüchen aus demselben Vertragsverhältnis ausüben.</p>
+    <p>Die Abtretung von Ansprüchen des Auftraggebers gegen KLAMAN bedarf der vorherigen Zustimmung von KLAMAN. § 354a HGB bleibt unberührt.</p>
+
+    <h4 class="fw-bold mt-4 mb-3">9 Eigentumsvorbehalt</h4>
+    <p>KLAMAN behält sich das Eigentum an den gelieferten Waren bis zur vollständigen Bezahlung aller gegenwärtigen und künftigen Forderungen aus der laufenden Geschäftsbeziehung vor (Vorbehaltsware). Bei laufender Rechnung sichert der Eigentumsvorbehalt die jeweilige Saldoforderung.</p>
+    <p>Der Auftraggeber verwahrt die Vorbehaltsware unentgeltlich für KLAMAN, behandelt sie pfleglich und versichert sie auf eigene Kosten angemessen gegen übliche Risiken.</p>
+    <p>Eine Verpfändung oder Sicherungsübereignung der Vorbehaltsware ist unzulässig. Bei Pfändungen, Beschlagnahmen oder sonstigen Zugriffen Dritter hat der Auftraggeber KLAMAN unverzüglich in Textform zu informieren und die zur Wahrung der Rechte erforderlichen Unterlagen zu übermitteln. Der Auftraggeber trägt die erforderlichen Kosten der Rechtsverteidigung, soweit sie nicht vom Dritten beigetrieben werden können.</p>
+    <p>Bei vertragswidrigem Verhalten des Auftraggebers, insbesondere bei Zahlungsverzug, ist KLAMAN nach erfolglosem Ablauf einer angemessenen Frist berechtigt, nach den gesetzlichen Vorschriften vom Vertrag zurückzutreten und die Vorbehaltsware herauszuverlangen. Eine Herausgabe gilt nur dann als Rücktritt, wenn KLAMAN dies ausdrücklich erklärt.</p>
+    <p>Auf Verlangen des Auftraggebers gibt KLAMAN Sicherheiten nach eigener Wahl frei, soweit ihr realisierbarer Wert die zu sichernden Forderungen um mehr als 10 % übersteigt.</p>
+
+    <h4 class="fw-bold mt-4 mb-3">10 Mängelrechte und Verjährung</h4>
+    <p>Ist der Vertrag für beide Parteien ein Handelsgeschäft, gelten die Untersuchungs- und Rügepflichten des § 377 HGB. Der Auftraggeber hat erkennbare Mängel unverzüglich nach Ablieferung und verdeckte Mängel unverzüglich nach ihrer Entdeckung anzuzeigen. Zur Fristwahrung genügt die rechtzeitige Absendung der Anzeige.</p>
+    <p>Bei berechtigten Sachmängeln kann KLAMAN innerhalb einer angemessenen Frist nach eigener Wahl nachbessern oder Ersatz liefern. Schlägt die Nacherfüllung fehl, ist sie unzumutbar oder wird sie verweigert oder unangemessen verzögert, kann der Auftraggeber nach den gesetzlichen Voraussetzungen mindern oder vom Vertrag zurücktreten. Schadensersatzansprüche richten sich nach Ziffer 11.</p>
+    <p>KLAMAN trägt die zum Zweck der Nacherfüllung erforderlichen Aufwendungen nach Maßgabe der gesetzlichen Vorschriften. Mehrkosten, die entstehen, weil der Auftraggeber die Ware nachträglich an einen anderen Ort als den vereinbarten Lieferort verbracht hat, trägt der Auftraggeber, sofern die Verbringung nicht dem bestimmungsgemäßen Gebrauch entspricht oder bei Vertragsschluss vereinbart war.</p>
+    <p>Die Verjährungsfrist für Mängelansprüche beträgt ein Jahr ab Ablieferung beziehungsweise, soweit eine Abnahme erforderlich ist, ab Abnahme. Diese Verkürzung gilt nicht bei vorsätzlicher Pflichtverletzung oder arglistigem Verschweigen eines Mangels, bei einer übernommenen Beschaffenheits- oder Haltbarkeitsgarantie, für Schadensersatzansprüche wegen Verletzung von Leben, Körper oder Gesundheit, für Schadensersatzansprüche nach dem Produkthaftungsgesetz, bei grob fahrlässiger Pflichtverletzung, für gesetzliche Rückgriffsansprüche innerhalb einer Lieferkette sowie in Fällen, in denen das Gesetz zwingend längere Verjährungsfristen vorsieht, insbesondere bei Bauwerken und Sachen, die entsprechend ihrer üblichen Verwendungsweise für ein Bauwerk verwendet worden sind und dessen Mangelhaftigkeit verursacht haben.</p>
+    <p>Bei gebrauchten Waren sind Mängelansprüche ausgeschlossen. Die Ausnahmen nach Absatz 4 Satz 2 gelten entsprechend.</p>
+    <p>Mängelansprüche entfallen, soweit der Auftraggeber oder ein Dritter ohne Zustimmung von KLAMAN unsachgemäße Änderungen oder Instandsetzungen vornimmt und hierdurch der Mangel verursacht oder seine Beseitigung unzumutbar erschwert wird. Der Auftraggeber trägt die durch eine solche Änderung verursachten Mehrkosten der Mängelbeseitigung.</p>
+    <p>Bei Mängeln von Bauteilen anderer Hersteller kann KLAMAN ergänzend eigene Gewährleistungsansprüche gegen den Hersteller oder Lieferanten für Rechnung des Auftraggebers geltend machen oder an den Auftraggeber abtreten. Die eigenen gesetzlichen und vertraglichen Mängelrechte des Auftraggebers gegen KLAMAN werden dadurch nicht beschränkt.</p>
+    <p>Maßgeblich für die vereinbarte Beschaffenheit sind vorrangig die Auftragsbestätigung und die darin wirksam einbezogene Leistungsbeschreibung. Zwingende gesetzliche Anforderungen sowie selbstständige Herstellergarantien bleiben unberührt.</p>
+
+    <h4 class="fw-bold mt-4 mb-3">11 Haftung</h4>
+    <p>KLAMAN haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei schuldhafter Verletzung von Leben, Körper oder Gesundheit, nach dem Produkthaftungsgesetz, im Umfang einer ausdrücklich übernommenen Garantie sowie bei arglistigem Verschweigen eines Mangels.</p>
+    <p>Bei leicht fahrlässiger Verletzung einer wesentlichen Vertragspflicht, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags erst ermöglicht und auf deren Einhaltung der Auftraggeber regelmäßig vertrauen darf, haftet KLAMAN nur auf den bei Vertragsschluss vorhersehbaren, vertragstypischen Schaden.</p>
+    <p>Im Übrigen ist die Haftung von KLAMAN bei leichter Fahrlässigkeit ausgeschlossen.</p>
+    <p>Die vorstehenden Haftungsbeschränkungen gelten in gleichem Umfang zugunsten der gesetzlichen Vertreter, Arbeitnehmer und Erfüllungsgehilfen von KLAMAN.</p>
+    <p>Soweit KLAMAN technische Auskünfte oder Beratung erteilt, ohne hierzu vertraglich verpflichtet zu sein, erfolgt dies unentgeltlich und unter Ausschluss der Haftung bei leichter Fahrlässigkeit. Absatz 1 bleibt unberührt.</p>
+
+    <h4 class="fw-bold mt-4 mb-3">12 Schlussbestimmungen</h4>
+    <p>Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des Übereinkommens der Vereinten Nationen über Verträge über den internationalen Warenkauf (CISG).</p>
+    <p>Ist der Auftraggeber Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-rechtliches Sondervermögen, ist ausschließlicher Gerichtsstand für alle Streitigkeiten aus und im Zusammenhang mit dem Vertragsverhältnis Frankfurt am Main. KLAMAN ist auch berechtigt, am allgemeinen Gerichtsstand des Auftraggebers zu klagen. Zwingende gesetzliche Gerichtsstände bleiben unberührt.</p>
+    <p>Änderungen und Ergänzungen des Vertrags sollen zu Beweiszwecken in Textform erfolgen. Individuelle Vereinbarungen haben unabhängig von ihrer Form Vorrang vor diesen AGB.</p>
+    <p>Sollte eine Bestimmung dieser AGB ganz oder teilweise unwirksam oder undurchführbar sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt. Anstelle der unwirksamen oder undurchführbaren Bestimmung gelten die gesetzlichen Vorschriften.</p>
+</div>
+
+</div>
+<!-- Page Body End -->
+
+<!-- Footer Start -->
+<div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
+    <div class="container py-5">
+        <div class="row g-5">
+            
+           <!-- 1ST COLUMN: EXPLORE -->
+<div class="col-md-6 col-lg-4">
+    <div class="footer-item d-flex flex-column">
+        <h4 class="text-white mb-4">
+            <span class="lang-en">Explore</span>
+            <span class="lang-de">Entdecken</span>
+        </h4>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Home</span>
+            <span class="lang-de">Startseite</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Services</span>
+            <span class="lang-de">Leistungen</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">About Us</span>
+            <span class="lang-de">Über uns</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Solutions</span>
+            <span class="lang-de">Lösungen</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Contact Us</span>
+            <span class="lang-de">Kontakt</span>
+        </a>
+    </div>
+</div>
+
+           <!-- 2ND COLUMN: LEGAL -->
+<div class="col-md-6 col-lg-4">
+    <div class="footer-item d-flex flex-column">
+        <h4 class="text-white mb-4">
+            <span class="lang-en">Legal</span>
+            <span class="lang-de">Rechtliches</span>
+        </h4>
+        <a href="impressum.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Imprint</span>
+            <span class="lang-de">Impressum</span>
+        </a>
+        <a href="nutzungsbedingungen.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Terms and Conditions</span>
+            <span class="lang-de">Nutzungsbedingungen</span>
+        </a>
+        <a href="datenschutzerklaerung.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Privacy Policy</span>
+            <span class="lang-de">Datenschutzerklärung</span>
+        </a>
+        <a href="cookie.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Cookie Policy (EU)</span>
+            <span class="lang-de">Cookie-Richtlinie (EU)</span>
+        </a>
+        <a href="agb.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Terms of Service (AGB)</span>
+            <span class="lang-de">AGB</span>
+        </a>
+    </div>
+</div>
+
+            
+<!-- 3RD COLUMN: CONTACT INFO -->
+<div class="col-md-6 col-lg-4 text-center text-md-start">
+    <div class="footer-item d-flex flex-column align-items-center text-center">
+        <h4 class="text-white mb-4">
+            <span class="lang-en">Contact Info</span>
+            <span class="lang-de">Kontaktinformationen</span>
+        </h4>
+        <a href="https://www.google.com/maps/place/KLAMAN/@50.1216436,8.759135,532m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47bd0fb2940c23f3:0x6b5c67e9be8b1b93!8m2!3d50.1216436!4d8.759135!16s%2Fg%2F11yd_kzck_?hl=en&entry=ttu&g_ep=EgoyMDI2MDcyNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="text-white-50 text-decoration-none d-flex align-items-center mb-2">
+    <i class="fa fa-map-marker-alt text-primary me-2"></i>
+    <span> Frankfurt am Main, Deutschland</span>
+</a><br>
+        <a href="mailto:Sales-Delivery@klaman.de" class="text-white-50 text-decoration-none">
+    <i class="fas fa-envelope text-primary me-2"></i>Sales-Delivery@klaman.de
+</a><br>
+        <a href="tel:+496934866680" class="mb-3 text-white-50 text-decoration-none">
+    <i class="fas fa-phone text-primary me-2"></i> +49 69 348666 80
+</a><br>
+        
+        <!-- Social Icons: LinkedIn & XING (Opens in new tab) -->
+        <div class="d-flex align-items-center justify-content-center pt-2">
+            <a class="btn btn-light btn-md-square me-2" href="https://www.linkedin.com/company/klamangmbh/posts/?feedView=all" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a class="btn btn-light btn-md-square me-0" href="https://www.xing.com/pages/klaman-ug" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-xing"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+        </div>
+    </div>
+</div>
+<!-- Footer End -->
+
+<!-- Copyright Start -->
+<div class="container-fluid copyright py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-12 text-center text-body">
+                <span>&copy; KLAMAN 2026</span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Copyright End -->
+<!-- Back to Top -->
+<a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>   
+
+<!-- JavaScript Libraries -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="lib/wow/wow.min.js"></script>
+<script src="lib/waypoints/waypoints.min.js"></script>
+<script src="lib/counterup/counterup.min.js"></script>
+<script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+<!-- Template Javascript -->
+<script src="js/main.js"></script>
+
+</body>
+</html>

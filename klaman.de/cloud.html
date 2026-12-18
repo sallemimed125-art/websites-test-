@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="de">
+
+    <head>
+        <meta charset="utf-8">
+        <script>
+        /* Always start a fresh page load at the top.
+           Browsers restore the previous scroll offset on reload, which leaves
+           a visitor halfway down the page after a refresh. Setting
+           scrollRestoration to manual has to happen here, in the head and
+           before the body renders - doing it at the end of the document shows
+           the old position for a frame first.
+
+           Two deliberate exceptions:
+             - back/forward navigation keeps the browser's own restoration,
+               because landing at the top of a page you just came back from is
+               worse than the problem being solved here.
+             - a URL with a hash is left alone, so in-page links from the
+               navbar (#Solutions, #faq, #contact) still land on their target.
+
+           style.css sets html { scroll-behavior: smooth }, so the inline
+           override is what keeps this from animating on load. */
+        (function () {
+            "use strict";
+
+            var nav = null;
+            if (window.performance && performance.getEntriesByType) {
+                nav = performance.getEntriesByType('navigation')[0];
+            }
+            var type = nav && nav.type ? nav.type : 'navigate';
+
+            if (type === 'back_forward' || window.location.hash) { return; }
+
+            if ('scrollRestoration' in window.history) {
+                window.history.scrollRestoration = 'manual';
+            }
+
+            var root = document.documentElement;
+            root.style.scrollBehavior = 'auto';
+            window.scrollTo(0, 0);
+            root.style.removeProperty('scroll-behavior');
+        })();
+        </script>
+        <title>Microsoft &amp; Cloud-Lösungen | KLAMAN Frankfurt</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+        <meta name="description" content="Microsoft 365, Microsoft Azure und Cloud-Lösungen aus Frankfurt: Migration, Lizenzierung, Backup, Security und Betrieb Ihrer Cloud-Umgebung.">
+        <meta name="keywords" content="IT Systemhaus Frankfurt, Managed Services, IT Beratung, Cloud, Cybersecurity, Netzwerk, AV Technik, KLAMAN">
+        <meta name="author" content="KLAMAN">
+        <meta name="robots" content="index, follow, max-image-preview:large">
+        <link rel="canonical" href="https://klaman.de/cloud.html">
+
+        <!-- Open Graph / social sharing -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="KLAMAN">
+        <meta property="og:locale" content="de_DE">
+        <meta property="og:locale:alternate" content="en_US">
+        <meta property="og:title" content="Microsoft &amp; Cloud-Lösungen | KLAMAN Frankfurt">
+        <meta property="og:description" content="Microsoft 365, Microsoft Azure und Cloud-Lösungen aus Frankfurt: Migration, Lizenzierung, Backup, Security und Betrieb Ihrer Cloud-Umgebung.">
+        <meta property="og:url" content="https://klaman.de/cloud.html">
+        <meta property="og:image" content="https://klaman.de/img/hero.jpg">
+        <meta property="og:image:width" content="1920">
+        <meta property="og:image:height" content="1280">
+        <meta name="twitter:image" content="https://klaman.de/img/hero.jpg">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="theme-color" content="#00b4d8">
+
+        <!-- Favicons -->
+        <link rel="icon" href="img/favicon.webp" type="image/webp">
+        <link rel="apple-touch-icon" href="img/logo-dark.png">
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"> 
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+
+        <script>
+        // Single source of truth for the language. The class lives on <html> and
+        // is applied before the body renders, so there is no flash of the wrong
+        // language. German is the default for a Frankfurt-based company.
+        (function () {
+            // Key is versioned: the previous key may still hold an 'en' from an
+            // earlier visit, and German should win on a direct visit. Bumping it
+            // invalidates that stored choice once; switching to English still
+            // persists from here on.
+            var KEY = 'site_lang_v2';
+            var stored;
+            try { stored = localStorage.getItem(KEY); } catch (e) { stored = null; }
+
+            var lang = (stored === 'en') ? 'en' : 'de';
+            document.documentElement.classList.add('lang-' + lang);
+            document.documentElement.lang = lang;
+
+            window.currentLang = lang;
+            window.setLanguage = function (next) {
+                next = (next === 'en') ? 'en' : 'de';
+                document.documentElement.classList.remove('lang-de', 'lang-en');
+                document.documentElement.classList.add('lang-' + next);
+                document.documentElement.lang = next;
+                window.currentLang = next;
+                try { localStorage.setItem(KEY, next); } catch (e) {}
+                document.dispatchEvent(new CustomEvent('languagechange', { detail: { lang: next } }));
+            };
+
+            // Wire the buttons here rather than in main.js: main.js starts with
+            // })(jQuery) and dies outright if the jQuery CDN is slow or blocked,
+            // which used to leave the switcher dead with no error visible.
+            document.addEventListener('DOMContentLoaded', function () {
+                var buttons = document.querySelectorAll('[data-set-lang]');
+                for (var i = 0; i < buttons.length; i++) {
+                    buttons[i].addEventListener('click', function (event) {
+                        event.preventDefault();
+                        window.setLanguage(this.getAttribute('data-set-lang'));
+                    });
+                }
+            });
+        })();
+        </script>
+    </head>
+
+    <body>
+
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+
+        <!-- Topbar Start -->
+        <div class="container-fluid topbar px-0 d-none d-lg-block">
+            <div class="container px-0">
+                <div class="row gx-0 align-items-center" style="height: 45px;">
+                    <div class="col-lg-8 text-center text-lg-start mb-lg-0">
+                        <div class="d-flex flex-wrap">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Ferdinand-Porsche-Stra%C3%9Fe+13+60386+Frankfurt+am+Main" target="_blank" rel="noopener noreferrer" class="text-muted me-4"><i class="fas fa-map-marker-alt text-primary me-2"></i>Ferdinand-Porsche-Straße 13 60386 Frankfurt am Main</a>
+                            <a href="tel:+496934866680" class="text-muted me-4"><i class="fas fa-phone-alt text-primary me-2"></i>+49 69 348666 80</a>
+                            <a href="mailto:Sales-Delivery@klaman.de" class="text-muted me-0"><i class="fas fa-envelope text-primary me-2"></i>Sales-Delivery@klaman.de</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 text-center text-lg-end">
+                      <div class="d-flex align-items-center justify-content-end">
+                          <a href="https://www.linkedin.com/company/klamangmbh/posts/?feedView=all" target="_blank" class="btn btn-primary btn-square rounded-circle nav-fill me-3"><i class="fab fa-linkedin-in text-white"></i></a>
+                          <a href="https://www.xing.com/pages/klaman-ug" target="_blank" class="btn btn-primary btn-square rounded-circle nav-fill me-0"><i class="fab fa-xing text-white"></i></a>
+                      </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Topbar End -->
+
+
+        <!-- Navbar & Hero Start -->
+        <div class="container-fluid sticky-top px-0">
+            <div class="position-absolute bg-dark" style="left: 0; top: 0; width: 100%; height: 100%;">
+            </div>
+            <div class="container px-0">
+                <nav class="navbar navbar-expand-lg navbar-dark bg-white py-3 px-4">
+                    <a href="index.html" class="navbar-brand p-0">
+                      <img src="img/logo-dark.png" alt="KLAMAN" style="max-height: 50px;" width="160" height="50">
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                        <span class="fa fa-bars"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarCollapse">
+    <div class="navbar-nav ms-auto py-0">
+        <a href="index.html#home" class="nav-item nav-link">
+            <span class="lang-en">Home</span>
+            <span class="lang-de">Startseite</span>
+        </a>
+        <a href="index.html#about" class="nav-item nav-link">
+            <span class="lang-en">About</span>
+            <span class="lang-de">Über uns</span>
+        </a>
+        <a href="index.html#Solutions" class="nav-item nav-link">
+            <span class="lang-en">Solutions</span>
+            <span class="lang-de">Lösungen</span>
+        </a>
+        <a href="index.html#Services" class="nav-item nav-link">
+            <span class="lang-en">Services</span>
+            <span class="lang-de">Leistungen</span>
+        </a>
+
+        <a href="index.html#contact" class="nav-item nav-link">
+            <span class="lang-en">Contact</span>
+            <span class="lang-de">Kontakt</span>
+        </a>
+    </div>
+</div>
+                         <!-- Language Switcher -->
+<div class="d-flex align-items-center ms-lg-3 me-lg-2 lang-switcher" role="group" aria-label="Sprache wählen / Language">
+    <button type="button" class="lang-btn" data-set-lang="de" aria-label="Auf Deutsch wechseln">
+        <span class="lang-de">DE</span>
+        <span class="lang-en">DE</span>
+    </button>
+    <span class="lang-divider" aria-hidden="true"></span>
+    <button type="button" class="lang-btn" data-set-lang="en" aria-label="Switch to English">
+        <span class="lang-en">EN</span>
+        <span class="lang-de">EN</span>
+    </button>
+</div>
+                        <div class="d-flex align-items-center flex-nowrap pt-xl-0">
+    <a href="https://outlook.office.com/book/KlamanGmbH@klaman.de/" target="_blank" rel="noopener noreferrer" class="btn btn-primary rounded-pill py-2 px-4 ms-lg-4">
+        <span class="lang-en">Book an Appointment</span>
+        <span class="lang-de">Termin buchen</span>
+    </a>
+</div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        
+<!-- Page Header Start -->
+<div class="container-fluid bg-breadcrumb"></div>
+<!-- Page Header End -->
+
+<!-- Page Body Start -->
+<div class="container py-5">
+                    
+                <!-- SECTION 1 -->
+                <div class="row align-items-center mb-5 pb-5 border-bottom">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <h1 class="display-6 fw-bold mb-3">
+                            <span class="lang-en">Microsoft & Cloud Solutions</span>
+                            <span class="lang-de">Microsoft & Cloud-Lösungen</span>
+                        </h1>
+                        <h4 class="text-muted mb-4">
+                            <span class="lang-en">Make your business more connected, flexible and secure with the cloud.</span>
+                            <span class="lang-de">Machen Sie Ihr Unternehmen mit der Cloud vernetzter, flexibler und sicherer.</span>
+                        </h4>
+                        <p class="lead">
+                            <span class="lang-en">We help businesses make better use of Microsoft and cloud technologies , from everyday collaboration to cloud infrastructure and management.</span>
+                             <span class="lang-de">Wir helfen Unternehmen dabei, Microsoft- und Cloud-Technologien optimal zu nutzen – von der alltäglichen Zusammenarbeit bis hin zur Cloud-Infrastruktur und -Verwaltung.</span>
+                        </p>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="img/Cloud.jpg" class="img-fluid rounded shadow-sm w-100" alt="Modern cloud-based workplace" loading="lazy" decoding="async">
+                    </div>
+                </div>
+
+                <!-- SECTION 2 -->
+                <div class="row mb-5 pb-5 border-bottom">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <span class="text-uppercase text-primary fw-bold tracking-wide">
+                            <span class="lang-en">Cloud Strategy</span>
+                            <span class="lang-de">Cloud-Strategie</span>
+                        </span>
+                        <h2 class="h1 fw-bold mt-2 mb-4">
+                            <span class="lang-en">Why the cloud matters.</span>
+                            <span class="lang-de">Warum die Cloud wichtig ist.</span>
+                        </h2>
+                        <p class="text-muted mb-3">
+                            <span class="lang-en">Cloud technology can make it easier for employees to work from different locations, collaborate on documents and access the tools they need.</span>
+                            <span class="lang-de">Cloud-Technologie erleichtert es Mitarbeitern, von verschiedenen Standorten aus zu arbeiten, gemeinsam an Dokumenten zu arbeiten und auf die benötigten Tools zuzugreifen.</span>
+                        </p>
+                        <p class="text-muted mb-3">
+                            <span class="lang-en">But moving to the cloud is only the beginning.</span>
+                            <span class="lang-de">Doch der Umzug in die Cloud ist erst der Anfang.</span>
+                        </p>
+                        <p class="text-muted mb-4">
+                            <span class="lang-en">The technology needs to be configured properly, managed securely and aligned with the way your business works.</span>
+                            <span class="lang-de">Die Technologie muss korrekt konfiguriert, sicher verwaltet und auf die Abläufe Ihres Unternehmens abgestimmt sein.</span>
+                        </p>
+                        <div class="p-4 bg-light rounded shadow-sm">
+                            <p class="mb-0 fw-semibold">
+                                <span class="lang-en">KLAMAN helps businesses select, implement and support Microsoft and cloud solutions according to their requirements.</span>
+                                <span class="lang-de">KLAMAN unterstützt Unternehmen bei der Auswahl, Implementierung und Betreuung von Microsoft- und Cloud-Lösungen entsprechend ihren Anforderungen.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: What We Provide (6 Cards) -->
+                <div class="mb-5 pb-5 border-bottom">
+                    <div class="text-center mb-5">
+                        <h2 class="fw-bold">
+                            <span class="lang-en">What We Provide</span>
+                            <span class="lang-de">Unser Angebot</span>
+                        </h2>
+                    </div>
+                    <div class="row g-4">
+                        <!-- Card 1 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="p-4 border rounded h-100 bg-white">
+                                <div class="mb-3 text-primary"><i class="fab fa-windows fa-2x"></i></div>
+                                <h5 class="fw-bold mb-2">
+                                    <span class="lang-en">Microsoft 365</span>
+                                    <span class="lang-de">Microsoft 365</span>
+                                </h5>
+                                <p class="text-muted small mb-0">
+                                    <span class="lang-en">Support for the Microsoft 365 environment your employees use every day.</span>
+                                    <span class="lang-de">Unterstützung für die Microsoft 365-Umgebung, die Ihre Mitarbeiter täglich nutzen.</span>
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="p-4 border rounded h-100 bg-white">
+                                <div class="mb-3 text-primary"><i class="fas fa-cloud fa-2x"></i></div>
+                                <h5 class="fw-bold mb-2">
+                                    <span class="lang-en">Azure Cloud</span>
+                                    <span class="lang-de">Azure Cloud</span>
+                                </h5>
+                                <p class="text-muted small mb-0">
+                                    <span class="lang-en">Cloud infrastructure and services for businesses looking to build or move workloads to Azure.</span>
+                                    <span class="lang-de">Cloud-Infrastruktur und Services für Unternehmen, die Anwendungen und Workloads in Azure entwickeln oder dorthin verlagern möchten.</span>
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="p-4 border rounded h-100 bg-white">
+                                <div class="mb-3 text-primary"><i class="fas fa-exchange-alt fa-2x"></i></div>
+                                <h5 class="fw-bold mb-2">
+                                    <span class="lang-en">Cloud Migration</span>
+                                    <span class="lang-de">Cloud-Migration</span>
+                                </h5>
+                                <p class="text-muted small mb-0">
+                                    <span class="lang-en">Support for businesses moving applications, workloads or data to cloud environments.</span>
+                                    <span class="lang-de">Unterstützung für Unternehmen beim Umzug von Anwendungen, Workloads oder Daten in Cloud-Umgebungen.</span>
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Card 4 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="p-4 border rounded h-100 bg-white">
+                                <div class="mb-3 text-primary"><i class="fas fa-file-contract fa-2x"></i></div>
+                                <h5 class="fw-bold mb-2">
+                                    <span class="lang-en">Licensing & Management</span>
+                                    <span class="lang-de">Lizenzierung & Management</span>
+                                </h5>
+                                <p class="text-muted small mb-0">
+                                    <span class="lang-en">Help with choosing and managing the Microsoft licences and services your business needs.</span>
+                                    <span class="lang-de">Hilfe bei der Auswahl und Verwaltung der Microsoft-Lizenzen und -Dienste, die Ihr Unternehmen benötigt.</span>
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Card 5 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="p-4 border rounded h-100 bg-white">
+                                <div class="mb-3 text-primary"><i class="fas fa-shield-alt fa-2x"></i></div>
+                                <h5 class="fw-bold mb-2">
+                                    <span class="lang-en">Cloud Security</span>
+                                    <span class="lang-de">Cloud-Sicherheit</span>
+                                </h5>
+                                <p class="text-muted small mb-0">
+                                    <span class="lang-en">Helping businesses protect their cloud environment, users and information.</span>
+                                    <span class="lang-de">Wir helfen Unternehmen dabei, ihre Cloud-Umgebung, Benutzer und Informationen zu schützen.</span>
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Card 6 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="p-4 border rounded h-100 bg-white">
+                                <div class="mb-3 text-primary"><i class="fas fa-network-wired fa-2x"></i></div>
+                                <h5 class="fw-bold mb-2">
+                                    <span class="lang-en">Cloud Solutions</span>
+                                    <span class="lang-de">Cloud-Lösungen</span>
+                                </h5>
+                                <p class="text-muted small mb-0">
+                                    <span class="lang-en">Technology designed to support flexible working, collaboration and business growth.</span>
+                                    <span class="lang-de">Technologie für flexibles Arbeiten, bessere Zusammenarbeit und nachhaltiges Unternehmenswachstum.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 4: Why KLAMAN? -->
+                <div class="mb-5">
+                    <div class="text-center mb-5">
+                        <h2 class="fw-bold">
+                            <span class="lang-en">Why KLAMAN?</span>
+                            <span class="lang-de">Warum KLAMAN?</span>
+                        </h2>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-3 text-center">
+                            <div class="p-3">
+                                <h5 class="fw-bold mb-2">
+                                    <span class="lang-en">Practical Cloud Solutions</span>
+                                    <span class="lang-de">Praxisnahe Cloud-Lösungen</span>
+                                </h5>
+                                <p class="text-muted small">
+                                    <span class="lang-en">We focus on what your business actually needs.</span>
+                                    <span class="lang-de">Wir konzentrieren uns auf das, was Ihr Unternehmen tatsächlich benötigt.</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 text-center">
+                            <div class="p-3">
+                                <h5 class="fw-bold mb-2">
+                                    <span class="lang-en">Microsoft Expertise</span>
+                                    <span class="lang-de">Microsoft-Expertise</span>
+                                </h5>
+                                <p class="text-muted small">
+                                    <span class="lang-en">Access to solutions built around the Microsoft ecosystem.</span>
+                                    <span class="lang-de">Zugang zu Lösungen, die rund um das Microsoft-Ökosystem aufgebaut sind.</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 text-center">
+                            <div class="p-3">
+                                <h5 class="fw-bold mb-2">
+                                    <span class="lang-en">Scalable Technology</span>
+                                    <span class="lang-de">Skalierbare Technologie</span>
+                                </h5>
+                                <p class="text-muted small">
+                                    <span class="lang-en">Cloud environments can adapt as your business changes.</span>
+                                    <span class="lang-de">Cloud-Umgebungen können sich anpassen, wenn sich Ihr Unternehmen verändert.</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 text-center">
+                            <div class="p-3">
+                                <h5 class="fw-bold mb-2">
+                                    <span class="lang-en">Support When You Need It</span>
+                                    <span class="lang-de">Support, wenn Sie ihn brauchen</span>
+                                </h5>
+                                <p class="text-muted small">
+                                    <span class="lang-en">We can help beyond the initial implementation.</span>
+                                    <span class="lang-de">Wir stehen Ihnen auch nach der ersten Implementierung zur Seite.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FINAL CTA SECTION -->
+                <div class="p-5 rounded text-white text-center" style="background-color: #0a192f;">
+                    <h3 class="fw-bold mb-3 text-white">
+                        <span class="lang-en">Thinking about moving more of your business to the cloud?</span>
+                        <span class="lang-de">Denken Sie darüber nach, mehr von Ihrem Unternehmen in die Cloud zu verlagern?</span>
+                    </h3>
+                    <p class="lead mb-4 text-light opacity-75">
+                        <span class="lang-en">Let's discuss what makes sense for your organisation.</span>
+                        <span class="lang-de">Lassen Sie uns besprechen, was für Ihre Organisation sinnvoll ist.</span>
+                    </p>
+                    <h4 class="fw-semibold mb-4 text-info">
+                        <span class="lang-en">Talk to KLAMAN</span>
+                        <span class="lang-de">Sprechen Sie mit KLAMAN</span>
+                    </h4>
+                    <a href="https://outlook.office.com/book/KlamanGmbH@klaman.de/" target="_blank" class="btn btn-light rounded-pill py-3 px-5 fw-bold text-dark">
+                        <span class="lang-en">Get in Touch</span>
+                        <span class="lang-de">Kontakt aufnehmen</span>
+                    </a>
+                </div>
+
+
+</div>
+<!-- Page Body End -->
+
+<!-- Footer Start -->
+<div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
+    <div class="container py-5">
+        <div class="row g-5">
+            
+           <!-- 1ST COLUMN: EXPLORE -->
+<div class="col-md-6 col-lg-4">
+    <div class="footer-item d-flex flex-column">
+        <h4 class="text-white mb-4">
+            <span class="lang-en">Explore</span>
+            <span class="lang-de">Entdecken</span>
+        </h4>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Home</span>
+            <span class="lang-de">Startseite</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Services</span>
+            <span class="lang-de">Leistungen</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">About Us</span>
+            <span class="lang-de">Über uns</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Solutions</span>
+            <span class="lang-de">Lösungen</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Contact Us</span>
+            <span class="lang-de">Kontakt</span>
+        </a>
+    </div>
+</div>
+
+           <!-- 2ND COLUMN: LEGAL -->
+<div class="col-md-6 col-lg-4">
+    <div class="footer-item d-flex flex-column">
+        <h4 class="text-white mb-4">
+            <span class="lang-en">Legal</span>
+            <span class="lang-de">Rechtliches</span>
+        </h4>
+        <a href="impressum.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Imprint</span>
+            <span class="lang-de">Impressum</span>
+        </a>
+        <a href="nutzungsbedingungen.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Terms and Conditions</span>
+            <span class="lang-de">Nutzungsbedingungen</span>
+        </a>
+        <a href="datenschutzerklaerung.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Privacy Policy</span>
+            <span class="lang-de">Datenschutzerklärung</span>
+        </a>
+        <a href="cookie.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Cookie Policy (EU)</span>
+            <span class="lang-de">Cookie-Richtlinie (EU)</span>
+        </a>
+        <a href="agb.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Terms of Service (AGB)</span>
+            <span class="lang-de">AGB</span>
+        </a>
+    </div>
+</div>
+
+            
+<!-- 3RD COLUMN: CONTACT INFO -->
+<div class="col-md-6 col-lg-4 text-center text-md-start">
+    <div class="footer-item d-flex flex-column align-items-center text-center">
+        <h4 class="text-white mb-4">
+            <span class="lang-en">Contact Info</span>
+            <span class="lang-de">Kontaktinformationen</span>
+        </h4>
+        <a href="https://www.google.com/maps/place/KLAMAN/@50.1216436,8.759135,532m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47bd0fb2940c23f3:0x6b5c67e9be8b1b93!8m2!3d50.1216436!4d8.759135!16s%2Fg%2F11yd_kzck_?hl=en&entry=ttu&g_ep=EgoyMDI2MDcyNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="text-white-50 text-decoration-none d-flex align-items-center mb-2">
+    <i class="fa fa-map-marker-alt text-primary me-2"></i>
+    <span> Frankfurt am Main, Deutschland</span>
+</a><br>
+        <a href="mailto:Sales-Delivery@klaman.de" class="text-white-50 text-decoration-none">
+    <i class="fas fa-envelope text-primary me-2"></i>Sales-Delivery@klaman.de
+</a><br>
+        <a href="tel:+496934866680" class="mb-3 text-white-50 text-decoration-none">
+    <i class="fas fa-phone text-primary me-2"></i> +49 69 348666 80
+</a><br>
+        
+        <!-- Social Icons: LinkedIn & XING (Opens in new tab) -->
+        <div class="d-flex align-items-center justify-content-center pt-2">
+            <a class="btn btn-light btn-md-square me-2" href="https://www.linkedin.com/company/klamangmbh/posts/?feedView=all" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a class="btn btn-light btn-md-square me-0" href="https://www.xing.com/pages/klaman-ug" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-xing"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+        </div>
+    </div>
+</div>
+<!-- Footer End -->
+
+<!-- Copyright Start -->
+<div class="container-fluid copyright py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-12 text-center text-body">
+                <span>&copy; KLAMAN 2026</span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Copyright End -->
+<!-- Back to Top -->
+<a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>   
+
+<!-- JavaScript Libraries -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="lib/wow/wow.min.js"></script>
+<script src="lib/waypoints/waypoints.min.js"></script>
+<script src="lib/counterup/counterup.min.js"></script>
+<script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+<!-- Template Javascript -->
+<script src="js/main.js"></script>
+
+</body>
+</html>

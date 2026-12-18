@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="de">
+
+    <head>
+        <meta charset="utf-8">
+        <script>
+        /* Always start a fresh page load at the top.
+           Browsers restore the previous scroll offset on reload, which leaves
+           a visitor halfway down the page after a refresh. Setting
+           scrollRestoration to manual has to happen here, in the head and
+           before the body renders - doing it at the end of the document shows
+           the old position for a frame first.
+
+           Two deliberate exceptions:
+             - back/forward navigation keeps the browser's own restoration,
+               because landing at the top of a page you just came back from is
+               worse than the problem being solved here.
+             - a URL with a hash is left alone, so in-page links from the
+               navbar (#Solutions, #faq, #contact) still land on their target.
+
+           style.css sets html { scroll-behavior: smooth }, so the inline
+           override is what keeps this from animating on load. */
+        (function () {
+            "use strict";
+
+            var nav = null;
+            if (window.performance && performance.getEntriesByType) {
+                nav = performance.getEntriesByType('navigation')[0];
+            }
+            var type = nav && nav.type ? nav.type : 'navigate';
+
+            if (type === 'back_forward' || window.location.hash) { return; }
+
+            if ('scrollRestoration' in window.history) {
+                window.history.scrollRestoration = 'manual';
+            }
+
+            var root = document.documentElement;
+            root.style.scrollBehavior = 'auto';
+            window.scrollTo(0, 0);
+            root.style.removeProperty('scroll-behavior');
+        })();
+        </script>
+        <title>Nutzungsbedingungen | KLAMAN GmbH</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+        <meta name="description" content="Nutzungsbedingungen der KLAMAN GmbH.">
+        <meta name="keywords" content="IT Systemhaus Frankfurt, Managed Services, IT Beratung, Cloud, Cybersecurity, Netzwerk, AV Technik, KLAMAN">
+        <meta name="author" content="KLAMAN">
+        <meta name="robots" content="index, follow, max-image-preview:large">
+        <link rel="canonical" href="https://klaman.de/nutzungsbedingungen.html">
+
+        <!-- Open Graph / social sharing -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="KLAMAN">
+        <meta property="og:locale" content="de_DE">
+        <meta property="og:locale:alternate" content="en_US">
+        <meta property="og:title" content="Nutzungsbedingungen | KLAMAN GmbH">
+        <meta property="og:description" content="Nutzungsbedingungen der KLAMAN GmbH.">
+        <meta property="og:url" content="https://klaman.de/nutzungsbedingungen.html">
+        <meta property="og:image" content="https://klaman.de/img/hero.jpg">
+        <meta property="og:image:width" content="1920">
+        <meta property="og:image:height" content="1280">
+        <meta name="twitter:image" content="https://klaman.de/img/hero.jpg">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="theme-color" content="#00b4d8">
+
+        <!-- Favicons -->
+        <link rel="icon" href="img/favicon.webp" type="image/webp">
+        <link rel="apple-touch-icon" href="img/logo-dark.png">
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"> 
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+
+        <script>
+        // Single source of truth for the language. The class lives on <html> and
+        // is applied before the body renders, so there is no flash of the wrong
+        // language. German is the default for a Frankfurt-based company.
+        (function () {
+            // Key is versioned: the previous key may still hold an 'en' from an
+            // earlier visit, and German should win on a direct visit. Bumping it
+            // invalidates that stored choice once; switching to English still
+            // persists from here on.
+            var KEY = 'site_lang_v2';
+            var stored;
+            try { stored = localStorage.getItem(KEY); } catch (e) { stored = null; }
+
+            var lang = (stored === 'en') ? 'en' : 'de';
+            document.documentElement.classList.add('lang-' + lang);
+            document.documentElement.lang = lang;
+
+            window.currentLang = lang;
+            window.setLanguage = function (next) {
+                next = (next === 'en') ? 'en' : 'de';
+                document.documentElement.classList.remove('lang-de', 'lang-en');
+                document.documentElement.classList.add('lang-' + next);
+                document.documentElement.lang = next;
+                window.currentLang = next;
+                try { localStorage.setItem(KEY, next); } catch (e) {}
+                document.dispatchEvent(new CustomEvent('languagechange', { detail: { lang: next } }));
+            };
+
+            // Wire the buttons here rather than in main.js: main.js starts with
+            // })(jQuery) and dies outright if the jQuery CDN is slow or blocked,
+            // which used to leave the switcher dead with no error visible.
+            document.addEventListener('DOMContentLoaded', function () {
+                var buttons = document.querySelectorAll('[data-set-lang]');
+                for (var i = 0; i < buttons.length; i++) {
+                    buttons[i].addEventListener('click', function (event) {
+                        event.preventDefault();
+                        window.setLanguage(this.getAttribute('data-set-lang'));
+                    });
+                }
+            });
+        })();
+        </script>
+    </head>
+
+    <body>
+
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+
+        <!-- Topbar Start -->
+        <div class="container-fluid topbar px-0 d-none d-lg-block">
+            <div class="container px-0">
+                <div class="row gx-0 align-items-center" style="height: 45px;">
+                    <div class="col-lg-8 text-center text-lg-start mb-lg-0">
+                        <div class="d-flex flex-wrap">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Ferdinand-Porsche-Stra%C3%9Fe+13+60386+Frankfurt+am+Main" target="_blank" rel="noopener noreferrer" class="text-muted me-4"><i class="fas fa-map-marker-alt text-primary me-2"></i>Ferdinand-Porsche-Straße 13 60386 Frankfurt am Main</a>
+                            <a href="tel:+496934866680" class="text-muted me-4"><i class="fas fa-phone-alt text-primary me-2"></i>+49 69 348666 80</a>
+                            <a href="mailto:Sales-Delivery@klaman.de" class="text-muted me-0"><i class="fas fa-envelope text-primary me-2"></i>Sales-Delivery@klaman.de</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 text-center text-lg-end">
+                      <div class="d-flex align-items-center justify-content-end">
+                          <a href="https://www.linkedin.com/company/klamangmbh/posts/?feedView=all" target="_blank" class="btn btn-primary btn-square rounded-circle nav-fill me-3"><i class="fab fa-linkedin-in text-white"></i></a>
+                          <a href="https://www.xing.com/pages/klaman-ug" target="_blank" class="btn btn-primary btn-square rounded-circle nav-fill me-0"><i class="fab fa-xing text-white"></i></a>
+                      </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Topbar End -->
+
+
+        <!-- Navbar & Hero Start -->
+        <div class="container-fluid sticky-top px-0">
+            <div class="position-absolute bg-dark" style="left: 0; top: 0; width: 100%; height: 100%;">
+            </div>
+            <div class="container px-0">
+                <nav class="navbar navbar-expand-lg navbar-dark bg-white py-3 px-4">
+                    <a href="index.html" class="navbar-brand p-0">
+                      <img src="img/logo-dark.png" alt="KLAMAN" style="max-height: 50px;" width="160" height="50">
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                        <span class="fa fa-bars"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarCollapse">
+    <div class="navbar-nav ms-auto py-0">
+        <a href="index.html#home" class="nav-item nav-link">
+            <span class="lang-en">Home</span>
+            <span class="lang-de">Startseite</span>
+        </a>
+        <a href="index.html#about" class="nav-item nav-link">
+            <span class="lang-en">About</span>
+            <span class="lang-de">Über uns</span>
+        </a>
+        <a href="index.html#Solutions" class="nav-item nav-link">
+            <span class="lang-en">Solutions</span>
+            <span class="lang-de">Lösungen</span>
+        </a>
+        <a href="index.html#Services" class="nav-item nav-link">
+            <span class="lang-en">Services</span>
+            <span class="lang-de">Leistungen</span>
+        </a>
+
+        <a href="index.html#contact" class="nav-item nav-link">
+            <span class="lang-en">Contact</span>
+            <span class="lang-de">Kontakt</span>
+        </a>
+    </div>
+</div>
+                         <!-- Language Switcher -->
+<div class="d-flex align-items-center ms-lg-3 me-lg-2 lang-switcher" role="group" aria-label="Sprache wählen / Language">
+    <button type="button" class="lang-btn" data-set-lang="de" aria-label="Auf Deutsch wechseln">
+        <span class="lang-de">DE</span>
+        <span class="lang-en">DE</span>
+    </button>
+    <span class="lang-divider" aria-hidden="true"></span>
+    <button type="button" class="lang-btn" data-set-lang="en" aria-label="Switch to English">
+        <span class="lang-en">EN</span>
+        <span class="lang-de">EN</span>
+    </button>
+</div>
+                        <div class="d-flex align-items-center flex-nowrap pt-xl-0">
+    <a href="https://outlook.office.com/book/KlamanGmbH@klaman.de/" target="_blank" rel="noopener noreferrer" class="btn btn-primary rounded-pill py-2 px-4 ms-lg-4">
+        <span class="lang-en">Book an Appointment</span>
+        <span class="lang-de">Termin buchen</span>
+    </a>
+</div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        
+<!-- Page Header Start -->
+<div class="container-fluid bg-breadcrumb"></div>
+<!-- Page Header End -->
+
+<!-- Page Body Start -->
+<div class="container py-5">
+    <div class="mb-5">
+    <h1 class="display-6 fw-bold mb-4">
+        <span class="lang-en">Terms and Conditions</span>
+        <span class="lang-de">Nutzungsbedingungen</span>
+    </h1>
+    
+    <p>
+        <span class="lang-en">Welcome to the website of KLAMAN GmbH, an IT management and consulting company. By accessing or using our website, you agree to comply with and be bound by the following terms and conditions. If you do not agree to these terms, please do not use our website.</span>
+        <span class="lang-de">Willkommen auf der Website der KLAMAN GmbH, einem Unternehmen für IT-Management und -Beratung. Durch den Zugriff auf unsere Website oder deren Nutzung erklären Sie sich mit den folgenden Nutzungsbedingungen einverstanden. Wenn Sie diesen Bedingungen nicht zustimmen, nutzen Sie unsere Website bitte nicht.</span>
+    </p>
+    
+    <h4 class="fw-bold mt-4 mb-3">
+        <span class="lang-en">1. Use of Website</span>
+        <span class="lang-de">1. Nutzung der Website</span>
+    </h4>
+    <p>
+        <span class="lang-en">You agree to use this website for lawful purposes and in a way that does not infringe upon the rights of others or restrict or inhibit their use and enjoyment of the website.</span>
+        <span class="lang-de">Sie erklären sich damit einverstanden, diese Website nur für rechtmäßige Zwecke zu nutzen und die Rechte Dritter weder zu verletzen noch deren Nutzung und Inanspruchnahme der Website einzuschränken oder zu behindern.</span>
+    </p>
+
+    <h4 class="fw-bold mt-4 mb-3">
+        <span class="lang-en">2. Intellectual Property</span>
+        <span class="lang-de">2. Geistiges Eigentum</span>
+    </h4>
+    <p>
+        <span class="lang-en">The content on this website, including but not limited to text, graphics, logos, images, and software, is the intellectual property of KLAMAN GmbH and is protected by copyright and other intellectual property laws. You may not reproduce, modify, distribute, or otherwise use any of the content without our prior written consent.</span>
+        <span class="lang-de">Die Inhalte dieser Website, einschließlich, aber nicht beschränkt auf Texte, Grafiken, Logos, Bilder und Software, sind geistiges Eigentum der KLAMAN GmbH und durch das Urheberrecht sowie andere Gesetze zum Schutz des geistigen Eigentums geschützt. Vervielfältigungen, Bearbeitungen, Verbreitungen oder sonstige Verwertungen bedürfen unserer vorherigen schriftlichen Zustimmung.</span>
+    </p>
+
+    <h4 class="fw-bold mt-4 mb-3">
+        <span class="lang-en">3. Disclaimer</span>
+        <span class="lang-de">3. Haftungsausschluss</span>
+    </h4>
+    <p>
+        <span class="lang-en">The information provided on this website is for general informational purposes only. While we strive to keep the information up to date and accurate, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability of the information contained on the website. Any reliance you place on such information is strictly at your own risk.</span>
+        <span class="lang-de">Die auf dieser Website bereitgestellten Informationen dienen lediglich allgemeinen Informationszwecken. Obwohl wir bemüht sind, die Informationen aktuell und korrekt zu halten, übernehmen wir keine Gewährleistung oder Garantie jeglicher Art für die Vollständigkeit, Richtigkeit, Zuverlässigkeit, Eignung oder Verfügbarkeit der enthaltenen Informationen. Die Nutzung der Inhalte erfolgt auf eigene Gefahr.</span>
+    </p>
+
+    <h4 class="fw-bold mt-4 mb-3">
+        <span class="lang-en">4. Limitation of Liability</span>
+        <span class="lang-de">4. Haftungsbeschränkung</span>
+    </h4>
+    <p>
+        <span class="lang-en">In no event shall KLAMAN GmbH or its affiliates be liable for any direct, indirect, incidental, special, or consequential damages, or damages for loss of profits, revenue, data, or use, incurred by you or any third party, whether in an action in contract or tort, arising from your access to, or use of, this website or any content provided on or through this website.</span>
+        <span class="lang-de">In keinem Fall haftet die KLAMAN GmbH oder ihre verbundenen Unternehmen für direkte, indirekte, zufällige oder Folgeschäden sowie Schäden aus entgangenem Gewinn, Datenverlust oder Nutzungsausfall, die Ihnen oder Dritten durch den Zugriff auf diese Website oder die Nutzung der bereitgestellten Inhalte entstehen.</span>
+    </p>
+
+    <h4 class="fw-bold mt-4 mb-3">
+        <span class="lang-en">5. External Links</span>
+        <span class="lang-de">5. Externe Links</span>
+    </h4>
+    <p>
+        <span class="lang-en">This website may include links to external websites for your convenience. We do not endorse or take responsibility for the content or practices of these external sites. Your use of external websites linked from this website is at your own risk.</span>
+        <span class="lang-de">Diese Website kann Verweise auf externe Websites Dritter enthalten. Wir übernehmen keine Verantwortung für die Inhalte oder Datenschutzpraktiken dieser externen Seiten. Die Nutzung externer Links erfolgt auf eigene Verantwortung.</span>
+    </p>
+
+    <h4 class="fw-bold mt-4 mb-3">
+        <span class="lang-en">6. Changes to Terms and Conditions</span>
+        <span class="lang-de">6. Änderungen der Nutzungsbedingungen</span>
+    </h4>
+    <p>
+        <span class="lang-en">We may revise these terms and conditions from time to time. Please check this page regularly to stay informed of any updates. Your continued use of the website after changes are posted constitutes your acceptance of the modified terms and conditions.</span>
+        <span class="lang-de">Wir behalten uns das Recht vor, diese Nutzungsbedingungen von Zeit zu Zeit zu aktualisieren. Bitte überprüfen Sie diese Seite regelmäßig. Durch die fortgesetzte Nutzung der Website nach Veröffentlichung von Änderungen erklären Sie Ihre Zustimmung zu den aktualisierten Bedingungen.</span>
+    </p>
+
+    <h4 class="fw-bold mt-4 mb-3">
+        <span class="lang-en">7. Contact Us</span>
+        <span class="lang-de">7. Kontakt</span>
+    </h4>
+    <p>
+        <span class="lang-en">If you have any questions or concerns about these terms and conditions, please contact us at:</span>
+        <span class="lang-de">Wenn Sie Fragen oder Anliegen zu diesen Nutzungsbedingungen haben, kontaktieren Sie uns bitte unter:</span><br><br>
+        <strong>KLAMAN GmbH</strong><br>
+        Ferdinand-Porsche-Straße 13<br>
+        60386 Frankfurt am Main<br>
+        Tel.: +49 69 34866680<br>
+        Mail: hello@klaman.de<br><br>
+        Amtsgericht Frankfurt am Main - HRB 127474<br>
+        <span class="lang-en">Managing Director</span><span class="lang-de">Geschäftsführer</span>: Sascha Klakow<br>
+        <span class="lang-en">Registered Office</span><span class="lang-de">Sitz</span>: Frankfurt am Main<br>
+        Registerblatt HRB 127474<br>
+        UStID: DE281337093
+    </p>
+
+    <p>
+        <strong><span class="lang-en">Payment Details:</span><span class="lang-de">Zahlungsinformationen:</span></strong><br>
+        Commerzbank | BIC: COBADEFFXXX | IBAN: DE89 4804 0035 0762 7227 00
+    </p>
+</div>
+
+</div>
+<!-- Page Body End -->
+
+<!-- Footer Start -->
+<div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
+    <div class="container py-5">
+        <div class="row g-5">
+            
+           <!-- 1ST COLUMN: EXPLORE -->
+<div class="col-md-6 col-lg-4">
+    <div class="footer-item d-flex flex-column">
+        <h4 class="text-white mb-4">
+            <span class="lang-en">Explore</span>
+            <span class="lang-de">Entdecken</span>
+        </h4>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Home</span>
+            <span class="lang-de">Startseite</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Services</span>
+            <span class="lang-de">Leistungen</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">About Us</span>
+            <span class="lang-de">Über uns</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Solutions</span>
+            <span class="lang-de">Lösungen</span>
+        </a>
+        <a href="#">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Contact Us</span>
+            <span class="lang-de">Kontakt</span>
+        </a>
+    </div>
+</div>
+
+           <!-- 2ND COLUMN: LEGAL -->
+<div class="col-md-6 col-lg-4">
+    <div class="footer-item d-flex flex-column">
+        <h4 class="text-white mb-4">
+            <span class="lang-en">Legal</span>
+            <span class="lang-de">Rechtliches</span>
+        </h4>
+        <a href="impressum.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Imprint</span>
+            <span class="lang-de">Impressum</span>
+        </a>
+        <a href="nutzungsbedingungen.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Terms and Conditions</span>
+            <span class="lang-de">Nutzungsbedingungen</span>
+        </a>
+        <a href="datenschutzerklaerung.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Privacy Policy</span>
+            <span class="lang-de">Datenschutzerklärung</span>
+        </a>
+        <a href="cookie.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Cookie Policy (EU)</span>
+            <span class="lang-de">Cookie-Richtlinie (EU)</span>
+        </a>
+        <a href="agb.html">
+            <i class="fas fa-angle-right me-2"></i>
+            <span class="lang-en">Terms of Service (AGB)</span>
+            <span class="lang-de">AGB</span>
+        </a>
+    </div>
+</div>
+
+            
+<!-- 3RD COLUMN: CONTACT INFO -->
+<div class="col-md-6 col-lg-4 text-center text-md-start">
+    <div class="footer-item d-flex flex-column align-items-center text-center">
+        <h4 class="text-white mb-4">
+            <span class="lang-en">Contact Info</span>
+            <span class="lang-de">Kontaktinformationen</span>
+        </h4>
+        <a href="https://www.google.com/maps/place/KLAMAN/@50.1216436,8.759135,532m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47bd0fb2940c23f3:0x6b5c67e9be8b1b93!8m2!3d50.1216436!4d8.759135!16s%2Fg%2F11yd_kzck_?hl=en&entry=ttu&g_ep=EgoyMDI2MDcyNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="text-white-50 text-decoration-none d-flex align-items-center mb-2">
+    <i class="fa fa-map-marker-alt text-primary me-2"></i>
+    <span> Frankfurt am Main, Deutschland</span>
+</a><br>
+        <a href="mailto:Sales-Delivery@klaman.de" class="text-white-50 text-decoration-none">
+    <i class="fas fa-envelope text-primary me-2"></i>Sales-Delivery@klaman.de
+</a><br>
+        <a href="tel:+496934866680" class="mb-3 text-white-50 text-decoration-none">
+    <i class="fas fa-phone text-primary me-2"></i> +49 69 348666 80
+</a><br>
+        
+        <!-- Social Icons: LinkedIn & XING (Opens in new tab) -->
+        <div class="d-flex align-items-center justify-content-center pt-2">
+            <a class="btn btn-light btn-md-square me-2" href="https://www.linkedin.com/company/klamangmbh/posts/?feedView=all" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a class="btn btn-light btn-md-square me-0" href="https://www.xing.com/pages/klaman-ug" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-xing"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+        </div>
+    </div>
+</div>
+<!-- Footer End -->
+
+<!-- Copyright Start -->
+<div class="container-fluid copyright py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-12 text-center text-body">
+                <span>&copy; KLAMAN 2026</span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Copyright End -->
+<!-- Back to Top -->
+<a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>   
+
+<!-- JavaScript Libraries -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="lib/wow/wow.min.js"></script>
+<script src="lib/waypoints/waypoints.min.js"></script>
+<script src="lib/counterup/counterup.min.js"></script>
+<script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+<!-- Template Javascript -->
+<script src="js/main.js"></script>
+
+</body>
+</html>

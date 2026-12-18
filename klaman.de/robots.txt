@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# The form endpoint has nothing worth indexing.
+Disallow: /send-contact.php
+
+# Static assets are deliberately crawlable: search engines need the CSS and JS
+# to render and evaluate the pages.
+
+Sitemap: https://klaman.de/sitemap.php
