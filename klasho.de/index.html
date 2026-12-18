@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KLASHO baut hochkonvertierende Online-Shops ausschließlich für Bio-Supermärkte, Biomärkte, Hofläden und umweltfreundliche Marken. Individuelles Design, lokale Lieferzeitfenster und schneller Checkout.">
+  <meta name="theme-color" content="#143628">
+  <title>KLASHO — Online-Shops für Bio-Unternehmen</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Inline SVG sprite: every icon on this page is local, no external assets. -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-leaf-cart" viewBox="0 0 32 32">
+      <path d="M3.5 6h3.2l3.3 13.4a2 2 0 0 0 1.94 1.52h10.8a2 2 0 0 0 1.94-1.5L27 10.5H9.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="13" cy="25" r="1.9" fill="currentColor"/>
+      <circle cx="23" cy="25" r="1.9" fill="currentColor"/>
+      <path d="M17.4 13.1c0-3.7 3.1-6.7 7.1-6.7-.2 4-3.2 6.7-7.1 6.7Z" fill="currentColor"/>
+      <path d="M13.8 15.3c1.7-2.1 4.1-3.3 7-3.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-leaf" viewBox="0 0 24 24">
+      <path d="M20 4C10.5 4 5 8.2 5 15a5 5 0 0 0 5 5c6.8 0 10-5.5 10-16Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M4 20c2.3-4.2 6.2-7.6 11.5-9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-store" viewBox="0 0 24 24">
+      <path d="M3.5 9.5 5 4.5h14l1.5 5a3 3 0 0 1-5.5 1.7 3 3 0 0 1-5.5 0 3 3 0 0 1-5.5 0 3 3 0 0 1-.5-1.7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M5.5 11.2V20h13v-8.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-farm" viewBox="0 0 24 24">
+      <path d="M3.5 20V9.5L12 4l8.5 5.5V20h-17Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M12 8.5v3M10.5 10h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-flask" viewBox="0 0 24 24">
+      <path d="M9 3h6v3.2l3.4 9.1A4 4 0 0 1 14.6 20H9.4a4 4 0 0 1-3.8-4.7L9 6.2V3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M6.6 14h10.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M18.5 3.5v3M17 5h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-box" viewBox="0 0 24 24">
+      <path d="M3.5 7.5 12 4l8.5 3.5v9L12 20l-8.5-3.5v-9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="m3.5 7.5 8.5 3.6 8.5-3.6M12 11.1V20M7.8 5.8l8.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-scale" viewBox="0 0 24 24">
+      <path d="M12 4v16M6 20h12M4 8h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M4 8 1.5 13h5L4 8ZM20 8l-2.5 5h5L20 8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="12" cy="5.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M3.5 9.5h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="8.5" cy="14" r="1.2" fill="currentColor"/>
+      <circle cx="12" cy="14" r="1.2" fill="currentColor"/>
+      <circle cx="15.5" cy="14" r="1.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-badge" viewBox="0 0 24 24">
+      <path d="m12 2.8 2.5 1.8 3-.2.9 2.9 2.4 1.8-1 2.9 1 2.9-2.4 1.8-.9 2.9-3-.2L12 21.2l-2.5-1.8-3 .2-.9-2.9L3.2 15l1-2.9-1-2.9 2.4-1.8.9-2.9 3 .2L12 2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="m8.6 12.2 2.2 2.2 4.6-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-card" viewBox="0 0 24 24">
+      <rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M2.5 10h19M6 15h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-repeat" viewBox="0 0 24 24">
+      <path d="M20 7.5a8 8 0 0 0-13.7-2L4 8M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 16.5a8 8 0 0 0 13.7 2L20 16M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-cart" viewBox="0 0 24 24">
+      <path d="M2.5 4.5h2.4l2.4 10.2a1.6 1.6 0 0 0 1.55 1.23h8.9a1.6 1.6 0 0 0 1.55-1.2L20.5 8H6.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="9.5" cy="19.5" r="1.5" fill="currentColor"/>
+      <circle cx="17.5" cy="19.5" r="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-bottle" viewBox="0 0 48 64">
+      <path d="M19 4h10v7l4 6v5l3 4v32a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V26l3-4v-5l4-6V4Z" fill="currentColor" opacity=".18"/>
+      <path d="M19 4h10v7l4 6v5l3 4v32a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V26l3-4v-5l4-6V4Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M18 4h12M12 34h24" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M19 40c0-3 2.4-5 5-5s5 2 5 5c0 4-5 8-5 8s-5-4-5-8Z" fill="currentColor" opacity=".55"/>
+    </symbol>
+    <symbol id="icon-carrot" viewBox="0 0 64 64">
+      <path d="M27 27 52 8l4 4-19 25-14 12-9-9 13-13Z" fill="currentColor" opacity=".16"/>
+      <path d="M27 27 52 8l4 4-19 25-14 12-9-9 13-13Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M27 27c-4-6-3-12 2-16 2 6 1 11-2 16ZM32 24c1-7 6-11 12-11-2 7-6 11-12 11ZM24 33c-7 0-12-4-13-10 7 0 12 4 13 10Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-truck" viewBox="0 0 24 24">
+      <path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3v3.5h-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="7" cy="18" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="17" cy="18" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 7v5.3l3.3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <!-- 1. Sticky header & navbar -->
+  <header class="site-header navbar" id="site-header">
+    <div class="container header-inner">
+      <a class="klasho-logo" href="./" aria-label="KLASHO – Startseite">
+        <svg class="klasho-logo__svg" viewBox="605 575 725 670" role="img" xmlns="http://www.w3.org/2000/svg">
+          <title>KLASHO</title>
+          <path d="M1160 885A209 209 0 1 0 1000 1016C1016 1013 1027 1004 1025 990C1023 978 1020 970 1021 958" fill="none" stroke="currentColor" stroke-width="19" stroke-linecap="round"/>
+          <path fill="currentColor" fill-rule="evenodd" d="M950 645C922 672 898 722 898 775C898 835 940 872 985 902C1012 922 1028 945 1027 972L1015 968C1022 930 1018 880 990 840C962 805 944 740 944 698C962 740 992 772 1012 800C1030 830 1038 865 1042 895L1046 893C1062 850 1070 815 1035 765C1000 722 950 700 950 645Z"/>
+          <path fill="currentColor" fill-rule="evenodd" d="M875 877C900 893 945 882 975 895C1000 906 1010 940 1016 965C1010 968 995 955 975 955C950 955 925 965 905 945C885 928 874 900 875 877ZM928 905C960 908 985 918 997 935C975 925 950 915 928 905Z"/>
+          <g fill="none" stroke="currentColor">
+            <path stroke-width="17" d="M640.5 1103V1230"/>
+            <path stroke-width="9" d="M720 1105 650 1177"/>
+            <path stroke-width="13" d="M656 1163 726 1230"/>
+            <path stroke-width="17" d="M756.5 1103V1230"/>
+            <path stroke-width="9" d="M748 1225.5H828"/>
+            <path stroke-width="9" d="M836 1230 876 1118"/>
+            <path stroke-width="14" d="M876 1112 934 1230"/>
+            <path stroke-width="8" d="M846 1190H909"/>
+            <path stroke-width="13" d="M1023 1125C1018 1112 1005 1110 992 1110C970 1110 953 1120 953 1137C953 1155 975 1160 992 1167C1012 1174 1027 1180 1027 1197C1027 1214 1010 1222 990 1222C968 1222 952 1212 948 1196"/>
+            <path stroke-width="17" d="M1060.5 1103V1230M1151.5 1103V1230"/>
+            <path stroke-width="8" d="M1060 1164H1152"/>
+            <ellipse stroke-width="14" cx="1243.5" cy="1166.5" rx="61" ry="57"/>
+          </g>
+        </svg>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
+        <svg class="icon menu-open-icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
+        <svg class="icon menu-close-icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
+        <ul class="nav-list">
+          <li><a href="#services">Leistungen</a></li>
+          <li><a href="#demo">Demo-Shop</a></li>
+          <li><a href="#process">Ablauf</a></li>
+          <li><a href="#why-organic">Warum Bio-E-Commerce</a></li>
+          <li><a href="#contact">Kontakt</a></li>
+        </ul>
+
+        <div class="nav-tools">
+          <div class="lang-switch" role="group" aria-label="Sprache wählen">
+            <button class="lang-btn is-active" type="button" data-lang="de" aria-pressed="true">DE</button>
+            <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a class="btn btn-primary btn-sm" href="#contact">Jetzt Online-Shop starten</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 2. Hero -->
+    <section class="hero" id="home">
+      <video class="hero-bg-video" autoplay muted loop playsinline preload="metadata" poster="assets/media/Video2-poster.jpg" aria-hidden="true" tabindex="-1">
+        <source src="assets/media/Video2.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="#icon-leaf"></use></svg>
+            E-Commerce-Lösungen für Bio-Unternehmen
+          </span>
+
+          <h1 class="hero-title">Wir bauen hochkonvertierende Online-Shops für Bio-Supermärkte &amp; Bio-Marken.</h1>
+
+          <p class="hero-subtitle">Bringen Sie Ihren Bio-Laden online. Von frischen Produktkatalogen und lokalen Lieferzeitfenstern bis zu B2B- &amp; B2C-Checkout – wir starten Ihren kompletten digitalen Shop.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#contact">Kostenlose Demo anfordern <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+            <a class="btn btn-outline btn-lg hero-secondary" href="#process">So funktioniert’s</a>
+          </div>
+
+          <p class="hero-trust"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> Nur für Bio-Unternehmen · Start in Wochen, nicht Monaten</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. Leistungen -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Unsere Leistungen</span>
+          <h2 class="section-title">Alles, was Ihr Bio-Shop braucht</h2>
+          <p class="section-lead">Zweckgebundene Funktionen, die die Details abdecken, die generische Shop-Builder übersehen.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-scale"></use></svg></span>
+            <h3>Verwaltung frischer &amp; leicht verderblicher Produkte</h3>
+            <p>Gewichtsbasierte Preise, Chargenverfolgung und Echtzeit-Lagerabgleich mit Ihren Regalen.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg></span>
+            <h3>Lokale Lieferung &amp; Click-and-Collect-Zeitfenster</h3>
+            <p>Kapazitätsbewusste Zeitfenster, Postleitzahlenzonen und Abholung direkt an Ihrem Laden.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-badge"></use></svg></span>
+            <h3>Bio-Zertifizierung &amp; Herkunfts-Badges</h3>
+            <p>Zeigen Sie EU-Bio-, Demeter- und Vegan-Labels – und lassen Sie Kunden danach filtern.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-card"></use></svg></span>
+            <h3>Schneller Mobile-First-Checkout</h3>
+            <p>Apple Pay, SEPA, Karte und PayPal in einem reibungslosen Checkout mit wenigen Klicks.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-repeat"></use></svg></span>
+            <h3>Abo-Boxen &amp; wiederkehrende Bestellungen</h3>
+            <p>Wöchentliche Gemüse- oder Obstkörbe mit einfachem Pausieren, Überspringen und Tauschen.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg></span>
+            <h3>SEO &amp; lokale Sichtbarkeit</h3>
+            <p>Ranken Sie für „Bio-Supermarkt in meiner Nähe“ mit lokalem Schema und schnellen Seiten.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Demo-Shop -->
+    <section class="demo-showcase" id="demo" aria-label="Bio Market online shop preview">
+      <span class="section-anchor" id="demo-store" aria-hidden="true"></span>
+      <div class="container demo-showcase-inner">
+        <div class="demo-grid">
+          <div class="demo-copy reveal">
+            <span class="section-eyebrow">INTERAKTIVE DEMO</span>
+            <h2 class="section-title">Testen Sie einen Bio-Shop, der für echte Regale gebaut ist.</h2>
+            <p class="section-lead">Probieren Sie die Filter, legen Sie Produkte in den Warenkorb und prüfen Sie Liefer- oder Click-&amp;-Collect-Zeitfenster – genau der Ablauf, den Ihre Kunden sehen.</p>
+
+            <ul class="checklist demo-checklist">
+              <li class="check-item"><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span><span><strong>Kategorie-Filter.</strong> Stöbern Sie mit einem Tap durch Obst &amp; Gemüse, Vorrat und Vegan.</span></li>
+              <li class="check-item"><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span><span><strong>Live-Warenkorb.</strong> Fügen Sie Produkte hinzu und sehen Sie Mengen und Summen live aktualisieren.</span></li>
+              <li class="check-item"><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span><span><strong>Flexible Zeitfenster.</strong> Vergleichen Sie Hauslieferung und Click &amp; Collect.</span></li>
+            </ul>
+
+            <a class="btn btn-primary" href="#contact">Solchen Shop anfordern <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+          </div>
+
+          <div class="demo-visual reveal">
+            <div class="shop-mockup" role="group" aria-label="Interaktive Vorschau des Bio Market Online-Shops">
+          <div class="mockup-topbar">
+            <span class="mockup-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mockup-url">biomarket.de/shop</span>
+            <span class="mockup-cart" aria-label="Warenkorb mit 3 Artikeln">
+              <svg class="icon" aria-hidden="true"><use href="#icon-cart"></use></svg>
+              <span class="cart-count">3</span>
+            </span>
+          </div>
+
+          <div class="mockup-tabs" role="tablist" aria-label="Shop-Vorschauansichten">
+            <button class="mockup-tab is-active" type="button" role="tab" id="tab-store" aria-controls="panel-store" aria-selected="true" data-tab="store">Shopansicht</button>
+            <button class="mockup-tab" type="button" role="tab" id="tab-cart" aria-controls="panel-cart" aria-selected="false" data-tab="cart" tabindex="-1">Warenkorb</button>
+            <button class="mockup-tab" type="button" role="tab" id="tab-delivery" aria-controls="panel-delivery" aria-selected="false" data-tab="delivery" tabindex="-1">Lieferung</button>
+          </div>
+
+          <div class="mockup-body">
+            <!-- Tab panel: storefront -->
+            <div class="mockup-panel is-active" id="panel-store" role="tabpanel" aria-labelledby="tab-store" tabindex="0">
+              <div class="mockup-store-head">
+                <div>
+                  <span class="mini-kicker">Lokal · Bio · Frisch</span>
+                  <h3>Bio Market Online-Shop</h3>
+                </div>
+                <span class="mini-badge"><svg class="icon" aria-hidden="true"><use href="#icon-badge"></use></svg> EU-Bio</span>
+              </div>
+
+              <div class="mockup-chips" aria-label="Produktkategorien">
+                <span class="is-selected">Alle</span><span>Obst &amp; Gemüse</span><span>Vorrat</span><span>Vegan</span>
+              </div>
+
+              <div class="mockup-products">
+                <article class="mini-product">
+                  <div class="mini-product-art art-oil">
+                    <img src="assets/img/bottle-oil.jpg" alt="Flasche Bio-Olivenöl" width="350" height="350" loading="eager">
+                  </div>
+                  <div class="mini-product-info">
+                    <h4>Bio-Olivenöl</h4>
+                    <p>500 ml · Kaltgepresst</p>
+                    <div class="mini-product-foot"><strong>€12.90</strong><span class="mini-add" aria-hidden="true">+</span></div>
+                  </div>
+                </article>
+                <article class="mini-product">
+                  <div class="mini-product-art art-box">
+                    <img src="assets/img/fresh-tomatoes.jpg" alt="Frische Bio-Tomaten in einer Gemüsebox" width="540" height="540" loading="eager">
+                  </div>
+                  <div class="mini-product-info">
+                    <h4>Frische Gemüsebox</h4>
+                    <p>Saisonal · 5 kg</p>
+                    <div class="mini-product-foot"><strong>€24.90</strong><span class="mini-add" aria-hidden="true">+</span></div>
+                  </div>
+                </article>
+              </div>
+
+              <p class="mockup-note"><svg class="icon" aria-hidden="true"><use href="#icon-truck"></use></svg> Kostenlose lokale Lieferung ab 60 € · Live-Lagerbestand</p>
+            </div>
+
+            <!-- Tab panel: basket -->
+            <div class="mockup-panel" id="panel-cart" role="tabpanel" aria-labelledby="tab-cart" tabindex="0" hidden>
+              <div class="mockup-panel-head">
+                <h3>Ihr Warenkorb</h3>
+                <span class="mini-count">3 Artikel</span>
+              </div>
+
+              <div class="cart-line">
+                <span class="cart-line-art art-oil"><svg aria-hidden="true"><use href="#icon-bottle"></use></svg></span>
+                <span class="cart-line-info"><strong>Bio-Olivenöl</strong><small>500 ml · 12,90 €</small></span>
+                <span class="qty" aria-label="Menge 1">1</span>
+              </div>
+              <div class="cart-line">
+                <span class="cart-line-art art-box"><svg aria-hidden="true"><use href="#icon-carrot"></use></svg></span>
+                <span class="cart-line-info"><strong>Frische Gemüsebox</strong><small>Saisonal · 24,90 €</small></span>
+                <span class="qty" aria-label="Menge 2">2</span>
+              </div>
+
+              <div class="cart-total"><span>Zwischensumme</span><strong>€62.70</strong></div>
+              <p class="mockup-checkout"><svg class="icon" aria-hidden="true"><use href="#icon-card"></use></svg> SEPA · Karte · PayPal · Apple Pay</p>
+              <button class="mockup-btn" type="button">Weiter zur Kasse <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+            </div>
+
+            <!-- Tab panel: delivery slots -->
+            <div class="mockup-panel" id="panel-delivery" role="tabpanel" aria-labelledby="tab-delivery" tabindex="0" hidden>
+              <div class="mockup-panel-head">
+                <h3>Lieferzeitfenster wählen</h3>
+                <span class="mini-count"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg></span>
+              </div>
+
+              <div class="slot-list">
+                <label class="slot">
+                  <input type="radio" name="demo-slot" value="tomorrow" checked>
+                  <span class="slot-dot" aria-hidden="true"></span>
+                  <span class="slot-text"><strong>Morgen, 08:00–12:00</strong><small>Hauslieferung · 2,90 €</small></span>
+                  <span class="slot-tag">Beliebt</span>
+                </label>
+                <label class="slot">
+                  <input type="radio" name="demo-slot" value="friday">
+                  <span class="slot-dot" aria-hidden="true"></span>
+                  <span class="slot-text"><strong>Freitag, 14:00–18:00</strong><small>Hauslieferung · 2,90 €</small></span>
+                </label>
+                <label class="slot">
+                  <input type="radio" name="demo-slot" value="collect">
+                  <span class="slot-dot" aria-hidden="true"></span>
+                  <span class="slot-text"><strong>Samstag, 09:00–13:00</strong><small>Click &amp; Collect · Kostenlos</small></span>
+                </label>
+              </div>
+
+              <p class="mockup-note"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Zeitfenster aktualisieren sich live nach der Kapazität Ihres Shops.</p>
+            </div>
+          </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Ablauf -->
+    <section class="section section-cream" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">So arbeiten wir</span>
+          <h2 class="section-title">Vom ersten Gespräch zur ersten Bestellung in vier klaren Schritten.</h2>
+          <p class="section-lead">Keine vagen Zeitpläne. Keine technischen Hausaufgaben für Ihr Team.</p>
+        </div>
+
+        <div class="process-wrap reveal">
+          <div class="process-line" aria-hidden="true"></div>
+          <div class="process-grid">
+            <article class="process-step">
+              <div class="step-marker"><span class="step-number">1</span></div>
+              <div class="step-card">
+                <h3>Analyse &amp; Katalog-Audit</h3>
+                <p>Wir erfassen Ihre Produkte, Lieferanten, Lieferzonen und Ziele, bevor wir gestalten.</p>
+              </div>
+            </article>
+            <article class="process-step">
+              <div class="step-marker"><span class="step-number">2</span></div>
+              <div class="step-card">
+                <h3>Individuelles Shop-Design &amp; Branding</h3>
+                <p>Ein mobiles Design, das so durchdacht ist wie die Produkte, die Sie verkaufen.</p>
+              </div>
+            </article>
+            <article class="process-step">
+              <div class="step-marker"><span class="step-number">3</span></div>
+              <div class="step-card">
+                <h3>Produktupload, Zahlungen &amp; Lieferaufbau</h3>
+                <p>Wir importieren Ihren Katalog, verbinden Zahlungsarten und richten Abhol- oder Lieferzeitfenster ein.</p>
+              </div>
+            </article>
+            <article class="process-step">
+              <div class="step-marker"><span class="step-number">4</span></div>
+              <div class="step-card">
+                <h3>Launch, Schulung &amp; laufender Support</h3>
+                <p>Gehen Sie sicher live – plus praxisnahe Schulung und ein Partner, der bleibt.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Für wen wir bauen -->
+    <section class="section section-why-organic" id="why-organic">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Für wen wir bauen</span>
+          <h2 class="section-title">Gemacht für die Bio-Welt – nicht für generischen Handel.</h2>
+          <p class="section-lead">Wir kennen, wie sensibel, lokal und vertrauensbasiert Bio-Geschäft ist. Jeder Shop beginnt bei dieser Realität.</p>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card reveal">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-store"></use></svg></span>
+            <h3>Bio-Supermärkte &amp; Bio-Märkte</h3>
+            <p>Vollsortiment-Onlineshops mit Frischetheke, gewichtsbasierten Preisen und lokaler Abholung.</p>
+          </article>
+          <article class="audience-card reveal">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-farm"></use></svg></span>
+            <h3>Hofläden &amp; lokale Erzeuger</h3>
+            <p>Erzählen Sie Ihre Geschichte, verkaufen Sie Erntekisten und bieten Sie Liefertouren in der Nachbarschaft an.</p>
+          </article>
+          <article class="audience-card reveal">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-flask"></use></svg></span>
+            <h3>Naturkosmetik &amp; Wellness-Shops</h3>
+            <p>Transparente Inhaltsstoffe, Vegan-Filter und ansprechendes Product-Storytelling.</p>
+          </article>
+          <article class="audience-card reveal">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg></span>
+            <h3>Bio-Großhandel &amp; Händler</h3>
+            <p>B2B-Konten, gestaffelte Preise und Wiederbestellungen für Ihre Geschäftskunden.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Estimate / project inquiry -->
+    <section class="section section-inquiry" id="contact">
+      <div class="container inquiry-grid">
+        <div class="inquiry-copy reveal">
+          <span class="section-eyebrow">Projektanfrage</span>
+          <h2 class="section-title">Ihr Online-Shop ist früher live, als Sie denken.</h2>
+          <p class="section-lead">Erzählen Sie uns, was Sie verkaufen und wohin Sie liefern. Wir melden uns mit klarem Umfang, festem Angebot und einem Launchtermin, auf den Sie sich verlassen können.</p>
+
+          <figure class="inquiry-feature-image">
+            <img src="assets/img/store-owner.jpg" alt="Inhaberin eines Bio-Ladens in einem frischen Biomarkt" width="736" height="491" loading="lazy">
+          </figure>
+
+          <ul class="checklist">
+            <li class="check-item"><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span><span><strong>Schnelle Umsetzung.</strong> Die meisten Bio-Shops gehen in wenigen Wochen live, nicht in Monaten.</span></li>
+            <li class="check-item"><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span><span><strong>Transparente Preise.</strong> Ein klares Angebot. Keine überraschenden Rechnungen, keine versteckten Plugin-Gebühren.</span></li>
+            <li class="check-item"><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span><span><strong>Keine technischen Sorgen.</strong> Hosting, Zahlungen, Lagerabgleich und Schulung übernehmen wir.</span></li>
+          </ul>
+
+          <p class="inquiry-note"><svg class="icon" aria-hidden="true"><use href="#icon-leaf"></use></svg> Kostenlose Demo · Unverbindlich · Nur für Bio-Unternehmen</p>
+        </div>
+
+        <div class="form-card reveal">
+          <form id="klasho-inquiry-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="field-label" for="full-name">Vollständiger Name <span aria-hidden="true">*</span></label>
+                <input class="field-input" type="text" id="full-name" name="full_name" placeholder="Ihr Name" autocomplete="name" required>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="business-name">Firmen- / Ladenname <span aria-hidden="true">*</span></label>
+                <input class="field-input" type="text" id="business-name" name="business_name" placeholder="Name Ihres Ladens" autocomplete="organization" required>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="business-type">Unternehmensart <span aria-hidden="true">*</span></label>
+                <select class="field-input field-select" id="business-type" name="business_type" required>
+                  <option value="" disabled selected>Bitte Unternehmensart wählen</option>
+                  <option value="organic-supermarket">Bio-Supermarkt</option>
+                  <option value="bio-specialty">Bio-Fachgeschäft</option>
+                  <option value="farm-producer">Hof / Erzeuger</option>
+                  <option value="organic-wholesale">Bio-Großhandel</option>
+                  <option value="other">Sonstiges</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="product-count">Aktuelle Produktanzahl <span aria-hidden="true">*</span></label>
+                <select class="field-input field-select" id="product-count" name="product_count" required>
+                  <option value="" disabled selected>Bitte Produktanzahl wählen</option>
+                  <option value="under-100">Unter 100</option>
+                  <option value="100-500">100–500</option>
+                  <option value="500-2000">500–2.000</option>
+                  <option value="2000-plus">2.000+</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="email">E-Mail-Adresse <span aria-hidden="true">*</span></label>
+                <input class="field-input" type="email" id="email" name="email" placeholder="name@ihrshop.de" autocomplete="email" required>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="phone">Telefonnummer</label>
+                <input class="field-input" type="tel" id="phone" name="phone" placeholder="+49 ..." autocomplete="tel">
+              </div>
+              <div class="form-field form-field-full">
+                <label class="field-label" for="message">Nachricht / Ziele <span aria-hidden="true">*</span></label>
+                <textarea class="field-input field-textarea" id="message" name="message" rows="4" placeholder="Was möchten Sie online verkaufen? Gibt es Lieferzonen oder Termine?" required></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary btn-block" type="submit">Kostenlose Beratung anfordern <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+              <p class="form-note">Wir verwenden Ihre Daten nur, um auf diese Anfrage zu antworten.</p>
+            </div>
+
+            <div id="form-status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="klasho-logo" href="./" aria-label="KLASHO – Startseite">
+            <svg class="klasho-logo__svg" viewBox="605 575 725 670" role="img" xmlns="http://www.w3.org/2000/svg">
+              <title>KLASHO</title>
+              <path d="M1160 885A209 209 0 1 0 1000 1016C1016 1013 1027 1004 1025 990C1023 978 1020 970 1021 958" fill="none" stroke="currentColor" stroke-width="19" stroke-linecap="round"/>
+              <path fill="currentColor" fill-rule="evenodd" d="M950 645C922 672 898 722 898 775C898 835 940 872 985 902C1012 922 1028 945 1027 972L1015 968C1022 930 1018 880 990 840C962 805 944 740 944 698C962 740 992 772 1012 800C1030 830 1038 865 1042 895L1046 893C1062 850 1070 815 1035 765C1000 722 950 700 950 645Z"/>
+              <path fill="currentColor" fill-rule="evenodd" d="M875 877C900 893 945 882 975 895C1000 906 1010 940 1016 965C1010 968 995 955 975 955C950 955 925 965 905 945C885 928 874 900 875 877ZM928 905C960 908 985 918 997 935C975 925 950 915 928 905Z"/>
+              <g fill="none" stroke="currentColor">
+                <path stroke-width="17" d="M640.5 1103V1230"/>
+                <path stroke-width="9" d="M720 1105 650 1177"/>
+                <path stroke-width="13" d="M656 1163 726 1230"/>
+                <path stroke-width="17" d="M756.5 1103V1230"/>
+                <path stroke-width="9" d="M748 1225.5H828"/>
+                <path stroke-width="9" d="M836 1230 876 1118"/>
+                <path stroke-width="14" d="M876 1112 934 1230"/>
+                <path stroke-width="8" d="M846 1190H909"/>
+                <path stroke-width="13" d="M1023 1125C1018 1112 1005 1110 992 1110C970 1110 953 1120 953 1137C953 1155 975 1160 992 1167C1012 1174 1027 1180 1027 1197C1027 1214 1010 1222 990 1222C968 1222 952 1212 948 1196"/>
+                <path stroke-width="17" d="M1060.5 1103V1230M1151.5 1103V1230"/>
+                <path stroke-width="8" d="M1060 1164H1152"/>
+                <ellipse stroke-width="14" cx="1243.5" cy="1166.5" rx="61" ry="57"/>
+              </g>
+            </svg>
+          </a>
+          <p>KLASHO baut individuelle Online-Shops ausschließlich für Bio-Unternehmen – von Biomärkten und Hofläden bis zu umweltfreundlichen Marken. Echte Produkte, lokale Lieferung, durchdachtes Design.</p>
+          <p class="footer-tagline">Mit Liebe gewachsen. Gebaut, um zu überzeugen.</p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Schnellnavigation</h3>
+          <ul class="footer-links">
+            <li><a href="#services">Leistungen</a></li>
+            <li><a href="#why-organic">Warum Bio-E-Commerce</a></li>
+            <li><a href="#process">Ablauf</a></li>
+            <li><a href="#demo">Demo-Shop</a></li>
+            <li><a href="#contact">Kontakt</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Kontakt</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:hello@klasho.de">hello@klasho.de</a></li>
+            <li><a href="tel:+490000000000">+49 (0) 000 000000</a></li>
+            <li>Deutschland · Remote &amp; vor Ort</li>
+            <li><a href="#contact">Demo kostenlos anfordern</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year">2026</span> KLASHO. Alle Rechte vorbehalten.</p>
+        <ul class="legal-links">
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><a href="agb.html">AGB</a></li>
+        </ul>
+        <p class="image-credit">Bilder von <a href="https://www.magnific.com" target="_blank" rel="noopener">Magnific</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
