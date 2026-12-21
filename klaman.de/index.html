@@ -12,34 +12,33 @@
            before the body renders - doing it at the end of the document shows
            the old position for a frame first.
 
-           Two deliberate exceptions:
-             - back/forward navigation keeps the browser's own restoration,
-               because landing at the top of a page you just came back from is
-               worse than the problem being solved here.
-             - a URL with a hash is left alone, so in-page links from the
-               navbar (#Solutions, #faq, #contact) still land on their target.
+           A URL with a hash is left alone, so in-page links from the navbar
+           (#Solutions, #faq, #contact) still land on their target.
 
            style.css sets html { scroll-behavior: smooth }, so the inline
            override is what keeps this from animating on load. */
         (function () {
             "use strict";
 
-            var nav = null;
-            if (window.performance && performance.getEntriesByType) {
-                nav = performance.getEntriesByType('navigation')[0];
-            }
-            var type = nav && nav.type ? nav.type : 'navigate';
-
-            if (type === 'back_forward' || window.location.hash) { return; }
+            if (window.location.hash) { return; }
 
             if ('scrollRestoration' in window.history) {
                 window.history.scrollRestoration = 'manual';
             }
 
             var root = document.documentElement;
-            root.style.scrollBehavior = 'auto';
-            window.scrollTo(0, 0);
-            root.style.removeProperty('scroll-behavior');
+            var scrollToTop = function () {
+                root.style.scrollBehavior = 'auto';
+                window.scrollTo(0, 0);
+                root.style.removeProperty('scroll-behavior');
+            };
+
+            scrollToTop();
+            window.addEventListener('pageshow', function () {
+                if (!window.location.hash) {
+                    scrollToTop();
+                }
+            });
         })();
         </script>
         <title>KLAMAN | IT-Systemhaus &amp; Managed Services in Frankfurt am Main</title>
